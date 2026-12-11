@@ -49,8 +49,8 @@ export function SiteHeader({ lang, dict }: { lang: Locale; dict: Dictionary }) {
           />
         </Link>
 
-          <div className="flex items-center gap-2 sm:gap-3 md:gap-8">
-            <nav aria-label={dict.chrome.primaryNav} className="hidden items-center gap-10 md:flex">
+        <div className="flex items-center gap-2 sm:gap-3 md:gap-8">
+          <nav aria-label={dict.chrome.primaryNav} className="hidden items-center gap-10 md:flex">
             {navItems.map((item) => (
               <NavLink
                 key={item.href}
