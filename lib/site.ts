@@ -25,18 +25,22 @@ export const site = {
   },
   socials: [
     {
+      icon: "instagram",
       label: { ar: "انستقرام", en: "Instagram" },
       href: "https://www.instagram.com/zahr.alkhalifa?evlk=Y3A1Z2twOWt3cDFv&utm_source=qr",
     },
     {
+      icon: "youtube",
       label: { ar: "يوتيوب", en: "YouTube" },
       href: "https://youtube.com/@zahr.alkhalifa?si=WUjgCSNXBUOQYO4W",
     },
     {
+      icon: "pinterest",
       label: { ar: "بنترست", en: "Pinterest" },
       href: "https://pin.it/3hMyHT07E",
     },
     {
+      icon: "email",
       label: { ar: "البريد الإلكتروني", en: "Email" },
       href: "mailto:Zahrahk6038@gmail.com",
     },

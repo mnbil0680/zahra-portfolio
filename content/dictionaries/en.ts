@@ -49,6 +49,37 @@ export const en: Dictionary = {
     body: "{name} paints frontal figures in flat colour and thick ink: girls with heart-shaped cheeks, watching faces, and whole fields of symbols saying one thing at a time. These are the rooms those paintings live in.",
     readMore: "Read more",
   },
+  story: {
+    aboutEyebrow: "Chapter one · The artist",
+    aboutTitle: "Art is a space to know yourself",
+    aboutBody:
+      "Zahra Al Khalifa is a visual artist, drawing instructor and art content creator from Al-Ahsa. She began her journey with art in childhood and turned that love of drawing into a practice centred on creativity, self-expression and discovering an artistic identity. She believes art is more than a skill — a space for understanding the self and expressing feeling — and embraces “healing through art”.",
+    aboutCta: "Read the full story",
+    stats: [
+      { value: "1,000+", label: "trainees" },
+      { value: "4", label: "exhibitions" },
+      { value: "5", label: "paintings" },
+    ],
+    galleryEyebrow: "Chapter two · The paintings",
+    galleryTitle: "Rooms painted in colour",
+    galleryBody:
+      "Paintings from the collection, each a response to human experience or a psychological or social question. Colour and material carry what is hard to say.",
+    galleryCta: "Visit the whole wall",
+    credentialsEyebrow: "Chapter three · The journey",
+    credentialsTitle: "Experience and certificates",
+    credentialsBody:
+      "From training more than 1,000 participants to local exhibitions, King Faisal University programmes and Ihsas certificates — stops on a journey that keeps going.",
+    credentialsCta: "All experience and certificates",
+    highlightsTitle: "Selected milestones",
+    highlights: [
+      "Trained more than 1,000 participants in drawing and the visual arts.",
+      "Art workshops with King Faisal University and the Kafaat Association.",
+      "Exhibitions including Ihsas, Sketch and Masahat Al-Taghreed.",
+      "Interactive art experiences and educational content online.",
+    ],
+    certificatesTitle: "Selected certificates",
+    certificatesCta: "View the certificates",
+  },
   symbols: {
     title: "Recurring symbols",
     intro: "The paintings speak in a small alphabet. Choose a symbol to see where it appears.",
@@ -99,6 +130,10 @@ export const en: Dictionary = {
   footer: {
     sayHello: "Say hello",
     copyright: "© {year} {name}. All paintings remain the artist’s.",
+    ctaTitle: "Let’s make something together",
+    exploreTitle: "Explore",
+    contactTitle: "Contact",
+    socialLabel: "Follow along",
   },
   error: {
     title: "Something smudged",

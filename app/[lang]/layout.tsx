@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Amiri_Quran, Baloo_Bhaijaan_2, Fredoka, Nunito } from "next/font/google";
 import "@/app/globals.css";
 import { MotionProvider } from "@/components/motion/MotionProvider";
+import { ScrollProgress } from "@/components/motion/ScrollProgress";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { Footer } from "@/components/layout/Footer";
 import { getDictionary } from "@/content/dictionaries";
@@ -91,6 +92,7 @@ export default async function RootLayout({ children, params }: Props) {
         </a>
 
         <MotionProvider>
+          <ScrollProgress />
           <SiteHeader lang={lang} dict={dict} />
           <main id="main" className="flex-1">
             {children}

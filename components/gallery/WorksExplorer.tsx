@@ -2,8 +2,6 @@
 
 import { useState } from "react";
 import type { Work, WorkTag } from "@/lib/types";
-import { cn } from "@/lib/cn";
-import { PatchworkGrid } from "@/components/gallery/PatchworkGrid";
 import { WorkCard } from "@/components/gallery/WorkCard";
 import { FilterChips } from "@/components/gallery/FilterChips";
 import type { Dictionary } from "@/content/dictionaries";
@@ -37,20 +35,18 @@ export function WorksExplorer({
       />
 
       <div className="mt-10" aria-live="polite">
-        <PatchworkGrid>
+        {/* Masonry columns keep each painting at its own height, with no empty grid cells. */}
+        <div className="columns-1 gap-6 sm:columns-2 lg:columns-3">
           {shown.map((work) => (
-            <div
-              key={work.slug}
-              className={cn("h-full", work.grid.base, work.grid.md, work.grid.lg)}
-            >
+            <div key={work.slug} className="mb-6 break-inside-avoid">
               <WorkCard
                 work={localizeWork(work, lang)}
                 lang={lang}
-                sizes="(min-width:1024px) 40vw, (min-width:768px) 60vw, 100vw"
+                sizes="(min-width:1024px) 32vw, (min-width:640px) 48vw, 100vw"
               />
             </div>
           ))}
-        </PatchworkGrid>
+        </div>
 
         {shown.length === 0 && (
           <p className="py-16 text-center text-body-lg text-[var(--fg-muted)]">

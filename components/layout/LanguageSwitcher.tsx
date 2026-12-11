@@ -44,12 +44,12 @@ export function LanguageSwitcher({
       onClick={remember}
       aria-label={label}
       className={cn(
-        "inline-flex min-h-11 items-center gap-2 rounded-full border-[length:var(--stroke)] border-ink bg-wall px-4 font-display text-[0.9375rem] font-semibold text-ink transition-colors duration-[var(--dur-fast)] hover:bg-wall-deep",
+        "inline-flex h-11 w-11 items-center justify-center gap-2 rounded-full border-[length:var(--stroke)] border-ink bg-wall px-0 font-display text-[0.9375rem] font-semibold text-ink transition-colors duration-[var(--dur-fast)] hover:bg-wall-deep sm:w-auto sm:px-4",
         className
       )}
     >
       <Languages aria-hidden className="h-4 w-4" strokeWidth={2.5} />
-      <span>{languageName(target)}</span>
+      <span className="hidden sm:inline">{languageName(target)}</span>
     </Link>
   );
 }

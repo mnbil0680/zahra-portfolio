@@ -131,7 +131,11 @@ export default async function AboutPage({ params }: Props) {
         </section>
       </div>
 
-      <section aria-labelledby="certifications-title" className="mt-24">
+      <section
+        id="certifications"
+        aria-labelledby="certifications-title"
+        className="mt-24 scroll-mt-24"
+      >
         <h2 id="certifications-title" className="font-display text-h2 font-semibold">
           {dict.about.certificationsTitle}
         </h2>

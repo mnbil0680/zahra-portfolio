@@ -1,10 +1,12 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import { NavLink } from "@/components/ui/NavLink";
 import { MobileMenu } from "@/components/layout/MobileMenu";
 import { LanguageSwitcher } from "@/components/layout/LanguageSwitcher";
+import { logo } from "@/content/brand";
 import { navItems, site } from "@/lib/site";
 import { localePath, type Locale } from "@/lib/i18n";
 import type { Dictionary } from "@/content/dictionaries";
@@ -33,25 +35,22 @@ export function SiteHeader({ lang, dict }: { lang: Locale; dict: Dictionary }) {
       <div className="page-shell flex h-full items-center justify-between gap-4 md:gap-6">
         <Link
           href={`/${lang}`}
-          className="group inline-flex items-baseline gap-2 font-display text-[1.5rem] font-semibold text-ink"
+          aria-label={site.name[lang]}
+          className="inline-flex min-h-11 shrink-0 items-center"
         >
-          <span>{site.shortName[lang]}</span>
-          <svg
-            aria-hidden
-            viewBox="0 0 48 48"
-            className="h-5 w-5 translate-y-0.5 text-ink"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="4"
-            strokeLinecap="round"
-          >
-            <path d="M14 24c0-6 8-6 10 0s10 6 10 0-10-6-10 0-10 6-10 0Z" />
-          </svg>
-          <span className="sr-only">{dict.chrome.homeSr}</span>
+          <Image
+            src={logo[lang].dark.src}
+            alt=""
+            width={logo[lang].dark.width}
+            height={logo[lang].dark.height}
+            sizes="200px"
+            preload
+            className="h-8 w-auto md:h-10"
+          />
         </Link>
 
-        <div className="flex items-center gap-3 md:gap-8">
-          <nav aria-label={dict.chrome.primaryNav} className="hidden items-center gap-10 md:flex">
+          <div className="flex items-center gap-2 sm:gap-3 md:gap-8">
+            <nav aria-label={dict.chrome.primaryNav} className="hidden items-center gap-10 md:flex">
             {navItems.map((item) => (
               <NavLink
                 key={item.href}

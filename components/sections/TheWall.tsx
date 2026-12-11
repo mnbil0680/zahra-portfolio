@@ -1,85 +1,82 @@
 import Link from "next/link";
-import { cn } from "@/lib/cn";
-import { getWork } from "@/content/works";
-import { PatchworkGrid } from "@/components/gallery/PatchworkGrid";
-import { WorkCard } from "@/components/gallery/WorkCard";
-import { PatternTile } from "@/components/art/PatternTile";
+import Image from "next/image";
+import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/motion/Reveal";
+import { getWork } from "@/content/works";
 import { getDictionary } from "@/content/dictionaries";
 import { currentLocale } from "@/lib/locale";
 import { localePath } from "@/lib/i18n";
 import { localizeWork } from "@/lib/localize";
 
-const sizes = "(min-width:1024px) 40vw, (min-width:768px) 60vw, 100vw";
-
-/** 7.1 B — five paintings interleaved with pattern cells. */
+/** Story chapter two — four real paintings, shown whole. */
 export async function TheWall() {
   const lang = await currentLocale();
   const dict = getDictionary(lang);
 
-  const iqra = localizeWork(getWork("iqra")!, lang);
-  const monsters = localizeWork(getWork("held-by-monsters")!, lang);
-  const halves = localizeWork(getWork("two-halves")!, lang);
-  const rays = localizeWork(getWork("rays")!, lang);
-  const aura = localizeWork(getWork("aura")!, lang);
+  const works = [
+    getWork("iqra")!,
+    getWork("held-by-monsters")!,
+    getWork("two-halves")!,
+    getWork("aura")!,
+  ].map((work) => localizeWork(work, lang));
 
   return (
-    <section aria-labelledby="wall-title" className="page-shell py-24 lg:py-40">
-      <div className="flex flex-wrap items-end justify-between gap-6">
-        <h2 id="wall-title" className="font-display text-h2 font-semibold">
-          {dict.wall.title}
-        </h2>
-        <Link
-          href={localePath(lang, "/works")}
-          className="font-display text-[1.0625rem] font-semibold underline decoration-[3px] underline-offset-4 hover:text-ruby"
-        >
-          {dict.wall.allWorks}{" "}
-          <span aria-hidden className="inline-block rtl:-scale-x-100">→</span>
-        </Link>
-      </div>
+    <section aria-labelledby="wall-title" className="bg-wall-deep py-20 lg:py-28">
+      <div className="page-shell">
+        <Reveal>
+          <div className="max-w-[62ch]">
+            <p className="label text-[var(--fg-muted)]">{dict.story.galleryEyebrow}</p>
+            <h2
+              id="wall-title"
+              className="mt-3 font-display text-h2 font-semibold [text-wrap:balance]"
+            >
+              {dict.story.galleryTitle}
+            </h2>
+            <p className="mt-5 text-body-lg text-[var(--fg-muted)] [text-wrap:pretty]">
+              {dict.story.galleryBody}
+            </p>
+          </div>
+        </Reveal>
 
-      <div className="mt-12">
-        <PatchworkGrid>
-          <Reveal className={cn(iqra.grid.base, iqra.grid.md, iqra.grid.lg)}>
-            <WorkCard work={iqra} sizes={sizes} lang={lang} />
-          </Reveal>
+        <div className="mt-12 columns-1 gap-8 md:columns-2 lg:gap-10">
+          {works.map((work, i) => (
+            <Reveal key={work.slug} delay={i * 0.05} className="mb-8 break-inside-avoid lg:mb-10">
+              <Link href={localePath(lang, `/works/${work.slug}`)} className="group block">
+                <div className="overflow-hidden border-[length:var(--stroke)] border-ink bg-cream p-3 shadow-canvas transition-[transform,box-shadow] duration-[var(--dur-base)] ease-out group-hover:-translate-y-1 group-hover:shadow-lift md:p-4">
+                  <Image
+                    src={work.image.src}
+                    alt={work.image.alt}
+                    width={work.image.width}
+                    height={work.image.height}
+                    sizes="(min-width: 1024px) 44vw, 92vw"
+                    placeholder={work.image.blurDataURL ? "blur" : "empty"}
+                    blurDataURL={work.image.blurDataURL}
+                    className="h-auto w-full transition-transform duration-[var(--dur-base)] ease-out group-hover:scale-[1.015]"
+                  />
+                </div>
+                <div className="mt-4 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+                  <h3 className="font-display text-h3 font-semibold transition-colors duration-[var(--dur-fast)] group-hover:text-ruby">
+                    {work.title}
+                  </h3>
+                  <p className="text-small text-[var(--fg-muted)]">
+                    {[work.year, work.medium].filter(Boolean).join(" · ")}
+                  </p>
+                </div>
+                <p className="mt-2 max-w-[58ch] text-body text-[var(--fg-muted)] [text-wrap:pretty]">
+                  {work.summary}
+                </p>
+              </Link>
+            </Reveal>
+          ))}
+        </div>
 
-          <PatternTile
-            variant="hearts"
-            className="col-span-2 min-h-36 md:col-span-3 md:min-h-44 lg:col-span-5"
-          />
-
-          <Reveal delay={0.06} className={cn(monsters.grid.base, monsters.grid.md, monsters.grid.lg)}>
-            <WorkCard work={monsters} sizes={sizes} lang={lang} />
-          </Reveal>
-
-          <PatternTile
-            variant="lightning"
-            className="col-span-2 min-h-36 md:col-span-3 md:min-h-44 lg:col-span-4"
-          />
-
-          <Reveal delay={0.12} className={cn(halves.grid.base, halves.grid.md, halves.grid.lg)}>
-            <WorkCard work={halves} sizes={sizes} lang={lang} />
-          </Reveal>
-
-          <Reveal delay={0.18} className={cn(rays.grid.base, rays.grid.md, rays.grid.lg)}>
-            <WorkCard work={rays} sizes={sizes} lang={lang} />
-          </Reveal>
-
-          <PatternTile
-            variant="question"
-            className="hidden min-h-36 md:col-span-4 md:block md:min-h-44 lg:col-span-4"
-          />
-
-          <Reveal delay={0.24} className={cn(aura.grid.base, aura.grid.md, aura.grid.lg)}>
-            <WorkCard work={aura} sizes={sizes} lang={lang} />
-          </Reveal>
-
-          <PatternTile
-            variant="diamond"
-            className="col-span-2 min-h-36 md:col-span-2 md:min-h-44 lg:col-span-4"
-          />
-        </PatchworkGrid>
+        <Reveal delay={0.1}>
+          <div className="mt-10">
+            <Button href={localePath(lang, "/works")} variant="secondary">
+              {dict.story.galleryCta}
+            </Button>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

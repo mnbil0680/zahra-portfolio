@@ -52,6 +52,25 @@ export interface Dictionary {
     body: string;
     readMore: string;
   };
+  story: {
+    aboutEyebrow: string;
+    aboutTitle: string;
+    aboutBody: string;
+    aboutCta: string;
+    stats: { value: string; label: string }[];
+    galleryEyebrow: string;
+    galleryTitle: string;
+    galleryBody: string;
+    galleryCta: string;
+    credentialsEyebrow: string;
+    credentialsTitle: string;
+    credentialsBody: string;
+    credentialsCta: string;
+    highlightsTitle: string;
+    highlights: string[];
+    certificatesTitle: string;
+    certificatesCta: string;
+  };
   symbols: {
     title: string;
     intro: string;
@@ -96,6 +115,10 @@ export interface Dictionary {
   footer: {
     sayHello: string;
     copyright: string;
+    ctaTitle: string;
+    exploreTitle: string;
+    contactTitle: string;
+    socialLabel: string;
   };
   error: {
     title: string;

@@ -45,14 +45,15 @@ components/
   art/          CanvasFrame, PatternTile, RayBurst, AuraHalo
   gallery/      PatchworkGrid, WorkCard, Lightbox, PaletteStrip, WorkNav, filters
   layout/       SiteHeader, MobileMenu, LanguageSwitcher, Footer
-  motion/       MotionProvider (LazyMotion), Reveal, Parallax, Magnetic
-  sections/     Hero, TheWall, AboutTeaser, SymbolRow, ContactStrip, WorkDetail
-  ui/           Button, NavLink, Sticker, LoadingMark
-content/        works.ts, symbols.ts, artist.ts, dictionaries/{ar,en}.ts, image-meta.json (generated)
+  motion/       MotionProvider (LazyMotion), Reveal, Parallax, Magnetic, ScrollProgress
+  sections/     Hero, AboutTeaser, TheWall, Achievements, SymbolRow, ContactStrip, WorkDetail
+  ui/           Button, NavLink, Sticker, SocialLinks, SocialIcon, LoadingMark
+content/        works.ts, symbols.ts, artist.ts, brand.ts, dictionaries/{ar,en}.ts, image-meta.json (generated)
 lib/            site.ts, types.ts, i18n.ts, locale.ts, seo.ts, localize.ts, image.ts, glyphs.ts, cn.ts
 scripts/        generate-placeholders.mjs, prepare-images.mjs
 public/works/   one folder per painting: cover + two details
-public/artist/  About portrait and certificate photographs
+public/artist/  About portrait, hero avatar and certificate photographs
+public/brand/   Arabic and English wordmarks (dark and light variants)
 ```
 
 ## Replacing artwork and photos
@@ -67,7 +68,7 @@ generated stand-in. The portrait and certificates on the About page live in
 2. Overwrite `public/works/<slug>/cover.jpeg`, `detail-1.jpeg`, `detail-2.jpeg`
    (JPEG/WebP/PNG all work — update the paths in `content/works.ts` if extensions change).
 3. Run `bun run prepare` to refresh intrinsic sizes and blur placeholders; it scans
-   both `public/works/` and `public/artist/`.
+   `public/works/`, `public/artist/` and `public/brand/`.
 4. `bun run build` — a missing image or alt text fails loudly.
 
 ## Content still to confirm

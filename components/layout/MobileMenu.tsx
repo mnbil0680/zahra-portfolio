@@ -1,9 +1,12 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { NavLink } from "@/components/ui/NavLink";
+import { SocialLinks } from "@/components/ui/SocialLinks";
 import { LanguageSwitcher } from "@/components/layout/LanguageSwitcher";
+import { logo } from "@/content/brand";
 import { navItems, site } from "@/lib/site";
 import { localePath, type Locale } from "@/lib/i18n";
 import type { Dictionary } from "@/content/dictionaries";
@@ -29,10 +32,10 @@ export function MobileMenu({ lang, dict }: { lang: Locale; dict: Dictionary }) {
         type="button"
         onClick={() => setOpen(true)}
         aria-haspopup="dialog"
-        className="inline-flex min-h-11 items-center gap-2 rounded-full border-[length:var(--stroke)] border-ink bg-wall px-4 font-display text-[1rem] font-semibold text-ink"
+        className="inline-flex h-11 w-11 items-center justify-center gap-2 rounded-full border-[length:var(--stroke)] border-ink bg-wall px-0 font-display text-[1rem] font-semibold text-ink sm:w-auto sm:px-4"
       >
         <Menu aria-hidden className="h-5 w-5" strokeWidth={2.5} />
-        {dict.chrome.menu}
+        <span className="hidden sm:inline">{dict.chrome.menu}</span>
       </button>
 
       <dialog
@@ -44,7 +47,14 @@ export function MobileMenu({ lang, dict }: { lang: Locale; dict: Dictionary }) {
       >
         <div className="flex h-full flex-col">
           <div className="page-shell flex h-16 items-center justify-between">
-            <span className="font-display text-[1.5rem] font-semibold">{site.shortName[lang]}</span>
+            <Image
+              src={logo[lang].dark.src}
+              alt=""
+              width={logo[lang].dark.width}
+              height={logo[lang].dark.height}
+              sizes="180px"
+              className="h-8 w-auto"
+            />
             <button
               type="button"
               onClick={() => setOpen(false)}
@@ -74,6 +84,7 @@ export function MobileMenu({ lang, dict }: { lang: Locale; dict: Dictionary }) {
             >
               {site.email}
             </a>
+            <SocialLinks lang={lang} className="mt-1" />
             <LanguageSwitcher
               lang={lang}
               label={dict.chrome.switchLanguage}

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Button } from "@/components/ui/Button";
 import { Sticker } from "@/components/ui/Sticker";
+import { SocialLinks } from "@/components/ui/SocialLinks";
 import { getDictionary } from "@/content/dictionaries";
 import { format, isLocale } from "@/lib/i18n";
 import { pageMeta } from "@/lib/seo";
@@ -56,21 +57,12 @@ export default async function ContactPage({ params }: Props) {
           <div className="border-[length:var(--stroke)] border-ink bg-cream p-8">
             <Sticker variant="heart" className="h-10 w-10" />
             <h2 className="mt-4 font-display text-h3 font-semibold">{dict.contact.elsewhere}</h2>
-            <ul className="mt-4 space-y-3">
-              {site.socials.map((social) => (
-                <li key={social.href}>
-                  <a
-                    href={social.href}
-                    className="inline-flex min-h-11 items-center font-display font-semibold underline decoration-[3px] underline-offset-4 hover:text-ruby"
-                    {...(social.href.startsWith("http")
-                      ? { target: "_blank", rel: "noreferrer" }
-                      : {})}
-                  >
-                    {social.label[lang]}
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <SocialLinks
+              lang={lang}
+              labels
+              className="mt-4 flex-col items-stretch"
+              itemClassName="w-full justify-start"
+            />
             <p className="mt-6 text-small text-[var(--fg-muted)]">{dict.contact.note}</p>
           </div>
         </aside>

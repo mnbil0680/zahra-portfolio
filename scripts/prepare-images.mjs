@@ -11,7 +11,7 @@ import sharp from "sharp";
 import { readdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 
-const roots = ["public/works", "public/artist"];
+const roots = ["public/works", "public/artist", "public/brand"];
 const outPath = "content/image-meta.json";
 const out = {};
 

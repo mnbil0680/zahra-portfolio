@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Button } from "@/components/ui/Button";
 import { Sticker } from "@/components/ui/Sticker";
 import { CanvasFrame } from "@/components/art/CanvasFrame";
@@ -6,6 +7,7 @@ import { HeroBurst } from "@/components/sections/HeroBurst";
 import { Magnetic } from "@/components/motion/Magnetic";
 import { Parallax } from "@/components/motion/Parallax";
 import { featuredWork } from "@/content/works";
+import { heroAvatar } from "@/content/brand";
 import { getDictionary } from "@/content/dictionaries";
 import { currentLocale } from "@/lib/locale";
 import { format, localePath } from "@/lib/i18n";
@@ -24,12 +26,25 @@ export async function Hero() {
 
       <div className="page-shell relative grid gap-10 pb-20 pt-14 lg:grid-cols-12 lg:items-center lg:gap-8 lg:pb-40 lg:pt-24">
         <div className="order-1 lg:col-span-6">
-          <p className="label text-[var(--fg-muted)]">
-            {format(dict.hero.eyebrow, { name: site.name[lang] })}
-          </p>
+          <div className="mb-6 flex items-center gap-4">
+            <span className="relative size-20 shrink-0 overflow-hidden rounded-full border-[length:var(--stroke)] border-ink bg-cream shadow-canvas sm:size-24">
+              <Image
+                src={heroAvatar.src}
+                alt={heroAvatar.alt[lang]}
+                fill
+                sizes="96px"
+                placeholder="blur"
+                blurDataURL={heroAvatar.blurDataURL}
+                className="object-cover"
+              />
+            </span>
+            <p className="label text-[var(--fg-muted)]">
+              {format(dict.hero.eyebrow, { name: site.name[lang] })}
+            </p>
+          </div>
           <h1
             id="hero-title"
-            className="mt-4 max-w-[13ch] font-display text-display-xl font-semibold text-ink [text-wrap:balance]"
+            className="max-w-[13ch] font-display text-display-xl font-semibold text-ink [text-wrap:balance]"
           >
             {dict.hero.title}
           </h1>

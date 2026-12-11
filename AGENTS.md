@@ -43,9 +43,9 @@ Before the final response, run one reporting pass. If candidates remain, run `np
 - Bilingual: every route lives under `app/[lang]/` (`ar` default, `en`), and `proxy.ts` sends unprefixed paths to the remembered language. `app/[lang]/layout.tsx` is the root layout (`<html lang dir>`).
 - `docs/` holds the design material and is now largely implemented: Home, Works, 5 work pages, About, Contact, 404, sitemap/robots, JSON-LD — in both languages. `Design-System.md` remains the token source of truth.
 - UI strings live in `content/dictionaries/{ar,en}.ts`, typed against `Dictionary`; work/symbol copy is bilingual in `content/works.ts` and `content/symbols.ts`. The Arabic copy is a first draft marked `REVIEW`.
-- `public/works/<slug>/` holds the artist's own paintings for Iqra, Held by Monsters, Two Halves and Aura, cropped from her photographs; `rays` still uses a generated stand-in (`scripts/generate-placeholders.mjs`). `public/artist/` holds the About portrait and certificates. Replace files in place and run `bun run prepare`.
+- `public/works/<slug>/` holds the artist's own paintings for Iqra, Held by Monsters, Two Halves and Aura, cropped from her photographs; `rays` still uses a generated stand-in (`scripts/generate-placeholders.mjs`). `public/artist/` holds the About portrait, hero avatar and certificates; `public/brand/` holds the Arabic/English wordmarks (dark and light variants). Replace files in place and run `bun run prepare`.
 - `content/image-meta.json` is generated (sizes + blur placeholders) and read by `lib/image.ts`, which throws if an image is missing from it.
-- `iqra.text` is intentionally unset: Qur'an 96:1–5 must not ship until the artist verifies the transcription and diacritics.
+- The home page is a scroll story (`Hero → AboutTeaser → TheWall → Achievements → ContactStrip`) using `Reveal` and a top `ScrollProgress` line. `iqra.text` is intentionally unset: Qur'an 96:1–5 must not ship until the artist verifies the transcription and diacritics.
 - Placeholders to confirm with the artist: titles, years, dimensions, confirmed medium and per-work notes (`content/works.ts`). Name, location, email and social links are set.
 - No tests, no CI. No `motion` layout animations: `LazyMotion` uses `domAnimation`, so `layout`/`LayoutGroup` are not available.
 

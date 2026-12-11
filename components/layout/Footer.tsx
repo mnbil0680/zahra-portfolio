@@ -1,6 +1,10 @@
-import { site } from "@/lib/site";
+import Image from "next/image";
+import Link from "next/link";
+import { SocialLinks } from "@/components/ui/SocialLinks";
+import { logo } from "@/content/brand";
+import { site, navItems } from "@/lib/site";
 import { getDictionary } from "@/content/dictionaries";
-import { format, type Locale } from "@/lib/i18n";
+import { format, localePath, type Locale } from "@/lib/i18n";
 
 /**
  * Cache Components blocks reading the clock during prerender, so the year is
@@ -18,67 +22,92 @@ export async function Footer({ lang }: { lang: Locale }) {
   return (
     <footer className="mt-auto">
       <div className="bg-crimson text-cream">
-        <div className="page-shell flex flex-col items-center gap-8 py-16 text-center md:flex-row md:justify-between md:text-start lg:py-20">
-          <svg
-            aria-hidden
-            viewBox="0 0 96 48"
-            className="h-12 w-24 shrink-0"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="6"
-            strokeLinecap="round"
-          >
-            <path d="M24 24c0-8 6-14 14-14 14 0 20 28 34 28 8 0 14-6 14-14s-6-14-14-14c-14 0-20 28-34 28-8 0-14-6-14-14Z" />
-          </svg>
+        <div className="page-shell grid gap-10 py-14 lg:grid-cols-12 lg:items-end lg:py-16">
+          <div className="lg:col-span-8">
+            <p className="label text-cream/75">{dict.footer.sayHello}</p>
+            <p className="mt-3 max-w-[20ch] font-display text-[clamp(2rem,1.4rem+2.6vw,3.5rem)] font-semibold leading-[1.05] [text-wrap:balance]">
+              {dict.footer.ctaTitle}
+            </p>
+          </div>
 
-          <div className="space-y-2">
-            <p className="font-display text-[1.75rem] font-semibold">{dict.footer.sayHello}</p>
+          <div className="lg:col-span-4 lg:justify-self-end">
             <a
               href={`mailto:${site.email}`}
-              className="font-display text-[1.25rem] underline decoration-[3px] underline-offset-4"
+              className="inline-flex min-h-11 items-center font-display text-[1.0625rem] font-semibold underline decoration-[3px] underline-offset-4 transition-colors duration-[var(--dur-fast)] hover:text-sunshine sm:text-[1.125rem]"
             >
               {site.email}
             </a>
+            <p className="label mt-6 text-cream/75">{dict.footer.socialLabel}</p>
+            <SocialLinks lang={lang} className="mt-3" />
           </div>
-
-          <ul className="flex items-center gap-6">
-            {site.socials.map((s) => (
-              <li key={s.href}>
-                <a
-                  href={s.href}
-                  className="font-display text-[1.0625rem] font-semibold underline decoration-[3px] underline-offset-4"
-                  {...(s.href.startsWith("http")
-                    ? { target: "_blank", rel: "noreferrer" }
-                    : {})}
-                >
-                  {s.label[lang]}
-                </a>
-              </li>
-            ))}
-          </ul>
         </div>
       </div>
 
       <div className="bg-ink text-cream">
-        <div className="page-shell flex flex-col items-center justify-between gap-3 py-5 text-small md:flex-row">
-          <p>{format(dict.footer.copyright, { year, name: site.name[lang] })}</p>
-          <a
-            href="#main"
-            className="inline-flex min-h-11 items-center gap-2 font-display font-semibold"
-          >
-            {dict.chrome.backToTop}
-            <svg
-              aria-hidden
-              viewBox="0 0 24 24"
-              className="h-4 w-4"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.5"
-              strokeLinecap="round"
+        <div className="page-shell grid gap-10 py-12 md:grid-cols-12">
+          <div className="md:col-span-5">
+            <Image
+              src={logo[lang].light.src}
+              alt=""
+              width={logo[lang].light.width}
+              height={logo[lang].light.height}
+              sizes="200px"
+              className="h-9 w-auto"
+            />
+            <span className="sr-only">{site.name[lang]}</span>
+            <p className="mt-4 max-w-[32ch] text-body text-cream/75">{site.tagline[lang]}</p>
+            <p className="mt-3 text-small text-cream/60">{site.location[lang]}</p>
+          </div>
+
+          <nav aria-label={dict.footer.exploreTitle} className="md:col-span-3">
+            <p className="label text-cream/60">{dict.footer.exploreTitle}</p>
+            <ul className="mt-2">
+              {navItems.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={localePath(lang, item.href)}
+                    className="inline-flex min-h-11 items-center font-display text-[1.0625rem] font-medium text-cream/90 transition-colors duration-[var(--dur-fast)] hover:text-sunshine"
+                  >
+                    {dict.nav[item.key]}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className="md:col-span-4">
+            <p className="label text-cream/60">{dict.footer.contactTitle}</p>
+            <a
+              href={`mailto:${site.email}`}
+              className="mt-3 inline-flex min-h-11 items-center font-display text-[1.0625rem] font-medium underline decoration-[3px] underline-offset-4 transition-colors duration-[var(--dur-fast)] hover:text-sunshine"
             >
-              <path d="M12 19V5M5 12l7-7 7 7" />
-            </svg>
-          </a>
+              {site.email}
+            </a>
+            <p className="text-small text-cream/60">{site.location[lang]}</p>
+          </div>
+        </div>
+
+        <div className="border-t border-cream/15">
+          <div className="page-shell flex flex-col items-center justify-between gap-3 py-5 text-small text-cream/70 md:flex-row">
+            <p>{format(dict.footer.copyright, { year, name: site.name[lang] })}</p>
+            <a
+              href="#main"
+              className="inline-flex min-h-11 items-center gap-2 font-display font-semibold text-cream/90 transition-colors duration-[var(--dur-fast)] hover:text-sunshine"
+            >
+              {dict.chrome.backToTop}
+              <svg
+                aria-hidden
+                viewBox="0 0 24 24"
+                className="h-4 w-4"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+              >
+                <path d="M12 19V5M5 12l7-7 7 7" />
+              </svg>
+            </a>
+          </div>
         </div>
       </div>
     </footer>
