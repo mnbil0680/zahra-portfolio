@@ -70,7 +70,7 @@ painting's palette and motifs. To use the real work:
 
 `lib/site.ts` and `content/works.ts` mark every placeholder with `TODO`:
 
-- artist name, email, socials, location
+- artist name/signature and city (email and socials are set in `lib/site.ts`)
 - real titles, years, dimensions, confirmed medium
 - one short note per work
 - **Arabic copy is a first draft** in `content/dictionaries/ar.ts`, `content/works.ts`

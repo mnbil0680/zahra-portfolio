@@ -43,7 +43,7 @@ export async function Footer({ lang }: { lang: Locale }) {
 
           <ul className="flex items-center gap-6">
             {site.socials.map((s) => (
-              <li key={s.label}>
+              <li key={s.href}>
                 <a
                   href={s.href}
                   className="font-display text-[1.0625rem] font-semibold underline decoration-[3px] underline-offset-4"
@@ -51,7 +51,7 @@ export async function Footer({ lang }: { lang: Locale }) {
                     ? { target: "_blank", rel: "noreferrer" }
                     : {})}
                 >
-                  {s.label}
+                  {s.label[lang]}
                 </a>
               </li>
             ))}

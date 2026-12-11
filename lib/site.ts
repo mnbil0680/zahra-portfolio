@@ -13,14 +13,28 @@ export const site = {
     en: "Paintings of joy, vulnerability and imagination.",
   },
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
-  email: "hello@example.com", // TODO: real contact address
+  email: "Zahrahk6038@gmail.com",
   location: {
     ar: "", // TODO: city only, if desired
     en: "",
   },
   socials: [
-    { label: "Instagram", href: "https://instagram.com/" }, // TODO: real profile
-    { label: "Email", href: "mailto:hello@example.com" }, // TODO: keep in sync with site.email
+    {
+      label: { ar: "انستقرام", en: "Instagram" },
+      href: "https://www.instagram.com/zahr.alkhalifa?evlk=Y3A1Z2twOWt3cDFv&utm_source=qr",
+    },
+    {
+      label: { ar: "يوتيوب", en: "YouTube" },
+      href: "https://youtube.com/@zahr.alkhalifa?si=WUjgCSNXBUOQYO4W",
+    },
+    {
+      label: { ar: "بنترست", en: "Pinterest" },
+      href: "https://pin.it/3hMyHT07E",
+    },
+    {
+      label: { ar: "البريد الإلكتروني", en: "Email" },
+      href: "mailto:Zahrahk6038@gmail.com",
+    },
   ],
 } as const;
 

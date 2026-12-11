@@ -46,7 +46,7 @@ Before the final response, run one reporting pass. If candidates remain, run `np
 - `public/works/<slug>/` contains **generated stand-in artwork**, not the artist's paintings (`scripts/generate-placeholders.mjs`). Replace those files in place and run `bun run prepare`.
 - `content/image-meta.json` is generated (sizes + blur placeholders) and read by `lib/image.ts`, which throws if an image is missing from it.
 - `iqra.text` is intentionally unset: Qur'an 96:1–5 must not ship until the artist verifies the transcription and diacritics.
-- Placeholders to confirm with the artist: name, email, socials, location, titles, years, dimensions (`lib/site.ts`, `content/works.ts`).
+- Placeholders to confirm with the artist: name/signature, location, titles, years, dimensions (`lib/site.ts`, `content/works.ts`). Email and social links are set.
 - No tests, no CI. No `motion` layout animations: `LazyMotion` uses `domAnimation`, so `layout`/`LayoutGroup` are not available.
 
 ## Commands

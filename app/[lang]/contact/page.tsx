@@ -58,7 +58,7 @@ export default async function ContactPage({ params }: Props) {
             <h2 className="mt-4 font-display text-h3 font-semibold">{dict.contact.elsewhere}</h2>
             <ul className="mt-4 space-y-3">
               {site.socials.map((social) => (
-                <li key={social.label}>
+                <li key={social.href}>
                   <a
                     href={social.href}
                     className="inline-flex min-h-11 items-center font-display font-semibold underline decoration-[3px] underline-offset-4 hover:text-ruby"
@@ -66,7 +66,7 @@ export default async function ContactPage({ params }: Props) {
                       ? { target: "_blank", rel: "noreferrer" }
                       : {})}
                   >
-                    {social.label}
+                    {social.label[lang]}
                   </a>
                 </li>
               ))}
