@@ -1,24 +1,27 @@
-import Image from "next/image";
 import { Button } from "@/components/ui/Button";
 import { Sticker } from "@/components/ui/Sticker";
-import { CanvasFrame } from "@/components/art/CanvasFrame";
-import { AuraHalo } from "@/components/art/AuraHalo";
+import { OrbitHero } from "@/components/art/OrbitHero";
 import { HeroBurst } from "@/components/sections/HeroBurst";
 import { Magnetic } from "@/components/motion/Magnetic";
 import { Parallax } from "@/components/motion/Parallax";
-import { featuredWork } from "@/content/works";
+import { getWork } from "@/content/works";
 import { heroAvatar } from "@/content/brand";
 import { getDictionary } from "@/content/dictionaries";
 import { currentLocale } from "@/lib/locale";
 import { format, localePath } from "@/lib/i18n";
-import { localizeWork } from "@/lib/localize";
+import { localizeImage, localizeWork } from "@/lib/localize";
 import { site } from "@/lib/site";
 
-/** 7.1 A — rays behind everything, frontal headline, featured painting at −2°. */
+/** 7.1 A — rays behind everything, frontal headline, portrait orbited by paintings. */
 export async function Hero() {
   const lang = await currentLocale();
   const dict = getDictionary(lang);
-  const work = localizeWork(featuredWork(), lang);
+  const orbitWorks = (["iqra", "held-by-monsters", "two-halves", "aura"] as const).flatMap(
+    (slug) => {
+      const work = getWork(slug);
+      return work ? [localizeWork(work, lang)] : [];
+    }
+  );
 
   return (
     <section aria-labelledby="hero-title" className="relative isolate overflow-hidden">
@@ -26,42 +29,23 @@ export async function Hero() {
 
       <div className="page-shell relative grid gap-10 pb-20 pt-14 lg:grid-cols-12 lg:items-center lg:gap-8 lg:pb-40 lg:pt-24">
         <div className="order-1 lg:col-span-6">
-          <div className="mb-6 flex items-center gap-4">
-            <span className="relative size-20 shrink-0 overflow-hidden rounded-full border-[length:var(--stroke)] border-ink bg-cream shadow-canvas sm:size-24">
-              <Image
-                src={heroAvatar.src}
-                alt={heroAvatar.alt[lang]}
-                fill
-                sizes="96px"
-                placeholder="blur"
-                blurDataURL={heroAvatar.blurDataURL}
-                className="object-cover"
-              />
-            </span>
-            <p className="label text-[var(--fg-muted)]">
-              {format(dict.hero.eyebrow, { name: site.name[lang] })}
-            </p>
-          </div>
+          <p className="label text-[var(--fg-muted)]">
+            {format(dict.hero.eyebrow, { name: site.name[lang] })}
+          </p>
           <h1
             id="hero-title"
-            className="max-w-[13ch] font-display text-display-xl font-semibold text-ink [text-wrap:balance]"
+            className="mt-4 max-w-[13ch] font-display text-display-xl font-semibold text-ink [text-wrap:balance]"
           >
             {dict.hero.title}
           </h1>
         </div>
 
         <div className="order-2 lg:col-span-6 lg:row-span-2">
-          <div className="relative mx-auto w-full max-w-xl">
-            <AuraHalo className="absolute -inset-6 h-[112%] w-[112%] opacity-70 lg:-inset-10" />
-            <div className="relative rotate-0 lg:-rotate-2">
-              <CanvasFrame
-                image={work.image}
-                preload
-                interactive
-                sizes="(min-width:1024px) 46vw, 92vw"
-              />
-            </div>
-          </div>
+          <OrbitHero
+            works={orbitWorks}
+            avatar={localizeImage(heroAvatar, lang)}
+            lang={lang}
+          />
         </div>
 
         <div className="order-3 lg:col-span-6">

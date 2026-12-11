@@ -16,7 +16,7 @@ export function HeroBurst() {
     <div
       ref={ref}
       aria-hidden
-      className="pointer-events-none absolute inset-x-[-20%] bottom-0 h-[60%] origin-bottom lg:h-[130%]"
+      className="pointer-events-none absolute inset-x-[-20%] bottom-0 h-full origin-bottom [mask-image:linear-gradient(to_top,black_52%,transparent_100%)] lg:h-[130%] lg:[mask-image:none]"
     >
       <m.div
         initial={{ opacity: 0, scale: 0.85, rotate: -6 }}

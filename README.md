@@ -42,7 +42,7 @@ app/[lang]/     root layout (lang/dir), pages, template, error, loading, not-fou
 app/            globals.css, global-not-found.tsx, sitemap.ts, robots.ts
 proxy.ts        unprefixed → /ar|/en redirect
 components/
-  art/          CanvasFrame, PatternTile, RayBurst, AuraHalo
+  art/          CanvasFrame, PatternTile, RayBurst, AuraHalo, OrbitHero
   gallery/      PatchworkGrid, WorkCard, Lightbox, PaletteStrip, WorkNav, filters
   layout/       SiteHeader, MobileMenu, LanguageSwitcher, Footer
   motion/       MotionProvider (LazyMotion), Reveal, Parallax, Magnetic, ScrollProgress

@@ -386,6 +386,54 @@ body::after {
     linear-gradient(180deg, #9a9c9e, var(--color-slate) 60%, #7d7f81);
 }
 
+/* ============================================================
+   Hero orbit — the portrait as sun, paintings as planets
+   ============================================================ */
+
+.orbit-arm {
+  transform: rotate(var(--orbit-angle, 0deg));
+}
+
+.orbit-keep {
+  transform: rotate(calc(var(--orbit-angle, 0deg) * -1));
+}
+
+@keyframes orbit-spin {
+  from {
+    transform: rotate(var(--orbit-angle, 0deg));
+  }
+  to {
+    transform: rotate(calc(var(--orbit-angle, 0deg) + 360deg));
+  }
+}
+
+@keyframes orbit-keep-upright {
+  from {
+    transform: rotate(calc(var(--orbit-angle, 0deg) * -1));
+  }
+  to {
+    transform: rotate(calc(var(--orbit-angle, 0deg) * -1 - 360deg));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .orbit-arm {
+    animation: orbit-spin 60s linear infinite;
+  }
+
+  .orbit-keep {
+    animation: orbit-keep-upright 60s linear infinite;
+  }
+
+  /* Pause the whole system while a painting is hovered or focused. */
+  .orbit-stage:has(.orbit-planet:hover) .orbit-arm,
+  .orbit-stage:has(.orbit-planet:hover) .orbit-keep,
+  .orbit-stage:has(.orbit-planet:focus-visible) .orbit-arm,
+  .orbit-stage:has(.orbit-planet:focus-visible) .orbit-keep {
+    animation-play-state: paused;
+  }
+}
+
 @keyframes sway {
   from {
     transform: rotate(-1.5deg);

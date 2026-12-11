@@ -27,12 +27,12 @@ export const certifications: Certification[] = [
   },
   {
     title: {
-      ar: "شهادة تقدير — معرض «إحساس ٢٠٢٦ | أنت مختلف»",
-      en: "Certificate of appreciation — “Ihsas 2026 | You Are Different” exhibition",
+      ar: "شهادة شكر وتقدير — جمعية العمران الخيرية للخدمات الإنسانية، دورة «المدرسة التعبيرية»",
+      en: "Certificate of appreciation — Al-Omran Charity for Humanitarian Services, “The Expressionist School” course",
     },
     image: imageSource("/artist/cert-2.jpeg", {
-      ar: "شهادة تقدير من معرض «إحساس ٢٠٢٦ | أنت مختلف» لزهرة الخليفة.",
-      en: "Certificate of appreciation from the “Ihsas 2026 | You Are Different” exhibition to Zahra Al Khalifa.",
+      ar: "شهادة شكر وتقدير من جمعية العمران الخيرية للخدمات الإنسانية لزهرة الخليفة عن تقديم دورة «المدرسة التعبيرية».",
+      en: "Certificate of appreciation from Al-Omran Charity for Humanitarian Services to Zahra Al Khalifa for delivering “The Expressionist School” course.",
     }),
   },
   {
