@@ -36,3 +36,47 @@ Retain qualifying friction even if it is later fixed or worked around; record th
 Before the final response, run one reporting pass. If candidates remain, run `npx --no-install next internal agent-feedback-instructions` once from the directory whose `package.json` declares `next` without piping or truncating its output. Follow its output or error guidance. If a network sandbox blocks it, retry with network access; if it still returns no output, continue normally.
 
 <!-- END:nextjs-agent-feedback -->
+
+## Repo state
+
+- "Painted Rooms" portfolio on Next 16.5.1 / React 19.3.1. No `src/` directory — `app/`, `components/`, `content/`, `lib/` sit at the repo root and `@/*` maps to `./*`.
+- `docs/` holds the design material and is now largely implemented: Home, Works, 5 work pages, About, Contact, 404, sitemap/robots, JSON-LD. `Design-System.md` remains the token source of truth.
+- `public/works/<slug>/` contains **generated stand-in artwork**, not the artist's paintings (`scripts/generate-placeholders.mjs`). Replace those files in place and run `bun run prepare`.
+- `content/image-meta.json` is generated (sizes + blur placeholders) and read by `lib/image.ts`, which throws if an image is missing from it.
+- `iqra.text` is intentionally unset: Qur'an 96:1–5 must not ship until the artist verifies the transcription and diacritics.
+- Placeholders to confirm with the artist: name, email, socials, location, titles, years, dimensions (`lib/site.ts`, `content/works.ts`).
+- No tests, no CI. No `motion` layout animations: `LazyMotion` uses `domAnimation`, so `layout`/`LayoutGroup` are not available.
+
+## Commands
+
+- Bun is the package manager (`bun.lock`, `packageManager: bun@1.4.3`). Use `bun`, not npm/yarn/pnpm even though the docs show them.
+- `bun dev` · `bun run build` · `bun run lint` (bare `eslint`; `next lint` no longer exists).
+- `bunx tsc --noEmit` for types. There is no test runner to invoke until one is added.
+- `bun run prepare` regenerates `content/image-meta.json` (also runs on install). `bun run placeholders` re-creates the stand-in paintings.
+- All three (`lint`, `tsc --noEmit`, `build`) pass; run them before finishing. Lint ignores `.opencode/**` (installed skill scripts).
+
+## Next 16 specifics
+
+- `next.config.ts` enables `cacheComponents` and `partialPrefetching`, so caching and route-segment behavior differ from older App Router. Read `node_modules/next/dist/docs/app/getting-started/caching.md` before adding data fetching or `export const dynamic` (unsupported under Cache Components).
+- Cache Components blocks unstable reads during prerender: `new Date()` / `Math.random()` in a server component fail the build. `Footer` caches its year with `"use cache"`; `sitemap.ts` omits `lastModified`.
+- `dynamicParams` is unavailable under Cache Components. `generateStaticParams` + `notFound()` is the pattern (`app/works/[slug]/page.tsx`).
+- `params`/`searchParams` are Promises — always `await`. `LayoutProps<'/'>` / `PageProps` are generated global types; do not import them.
+- `next/image`: `priority` is deprecated, use `preload` (see `CanvasFrame`). Any `quality` value must be listed in `images.qualities`.
+- This Next version has breaking changes from training data: consult `node_modules/next/dist/docs/` rather than assuming APIs.
+
+## Styling
+
+- Tailwind v4 is wired through `@tailwindcss/turbopack` as a Turbopack loader rule for `*.css` in `next.config.ts`. There is no `postcss.config.*` or `tailwind.config.*`; do not add them. Tokens live in `app/globals.css` under `@theme` (plain, not `inline`) so they emit CSS variables and utilities.
+- Fonts are Fredoka (display), Nunito (body), Baloo Bhaijaan 2 (Arabic UI), Amiri Quran (verse only), loaded in `app/layout.tsx` and exposed as `--font-display/-body/-arabic/-quran`.
+- Patterns, ray burst, brush grounds and motion keyframes live in `app/globals.css`; pattern hex literals mirror tokens because CSS variables cannot cross into `url()` data URIs.
+- `body::after` paints the canvas noise texture (`public/textures/canvas-noise.png`) at 6%; it is `pointer-events: none` but sits at `z-index: 50`.
+
+## Conventions (from docs)
+
+- TypeScript strict, no `any`. Default exports only for Next special files; named exports elsewhere. Server components by default, `"use client"` only for interaction.
+- Use tokens from `Design-System.md`; add any new token to both `globals.css` and the doc first.
+
+## Don't remove
+
+- The three generated blocks above (`nextjs-agent-rules`, `nextjs-agent-upgrade`, `nextjs-agent-feedback`) are rewritten by `next dev`; dropping them only dirties the tree.
+- Commit `AGENTS.md` alongside your changes.
