@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { SocialLinks } from "@/components/ui/SocialLinks";
+import { SocialIcon } from "@/components/ui/SocialIcon";
 import { logo } from "@/content/brand";
 import { site, navItems } from "@/lib/site";
 import { getDictionary } from "@/content/dictionaries";
@@ -79,9 +80,18 @@ export async function Footer({ lang }: { lang: Locale }) {
             <p className="label text-cream/60">{dict.footer.contactTitle}</p>
             <a
               href={`mailto:${site.email}`}
-              className="mt-3 inline-flex min-h-11 items-center font-display text-[1.0625rem] font-medium underline decoration-[3px] underline-offset-4 transition-colors duration-[var(--dur-fast)] hover:text-sunshine"
+              className="mt-3 flex w-fit min-h-11 items-center font-display text-[1.0625rem] font-medium underline decoration-[3px] underline-offset-4 transition-colors duration-[var(--dur-fast)] hover:text-sunshine"
             >
               {site.email}
+            </a>
+            <a
+              href={site.phone.whatsapp}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-1 flex w-fit min-h-11 items-center gap-2 font-display text-[1.0625rem] font-medium underline decoration-[3px] underline-offset-4 transition-colors duration-[var(--dur-fast)] hover:text-sunshine"
+            >
+              <SocialIcon name="whatsapp" className="h-5 w-5 shrink-0 text-cream/75" />
+              <span dir="ltr">{site.phone.display}</span>
             </a>
             <p className="text-small text-cream/60">{site.location[lang]}</p>
           </div>

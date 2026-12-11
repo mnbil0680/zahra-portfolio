@@ -3,6 +3,10 @@
  * by the artist before publishing. Translatable fields carry both languages;
  * labels for the shared social accounts stay as written by the platform.
  */
+
+/** International dialling form: country code + national number without the trunk 0. */
+const PHONE = "966503699054";
+
 export const site = {
   name: {
     ar: "زهرة الخليفة",
@@ -19,6 +23,11 @@ export const site = {
   },
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   email: "Zahrahk6038@gmail.com",
+  phone: {
+    display: "+966 50 369 9054",
+    href: `tel:+${PHONE}`,
+    whatsapp: `https://wa.me/${PHONE}`,
+  },
   location: {
     ar: "الأحساء",
     en: "Al-Ahsa",
@@ -38,6 +47,11 @@ export const site = {
       icon: "pinterest",
       label: { ar: "بنترست", en: "Pinterest" },
       href: "https://pin.it/3hMyHT07E",
+    },
+    {
+      icon: "whatsapp",
+      label: { ar: "واتساب", en: "WhatsApp" },
+      href: `https://wa.me/${PHONE}`,
     },
     {
       icon: "email",

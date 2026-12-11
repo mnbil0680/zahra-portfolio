@@ -46,7 +46,7 @@ Before the final response, run one reporting pass. If candidates remain, run `np
 - `public/works/<slug>/` holds the artist's own paintings for Iqra, Held by Monsters, Two Halves, Rays and Aura, cropped from her photographs. `public/artist/` holds the About portrait, hero avatar and certificates; `public/brand/` holds the Arabic/English wordmarks (dark and light variants). Replace files in place and run `bun run prepare`.
 - `content/image-meta.json` is generated (sizes + blur placeholders) and read by `lib/image.ts`, which throws if an image is missing from it.
 - The home page is a scroll story (`Hero → AboutTeaser → TheWall → Achievements → ContactStrip`) using `Reveal` and a top `ScrollProgress` line. `iqra.text` is intentionally unset: Qur'an 96:1–5 must not ship until the artist verifies the transcription and diacritics.
-- Placeholders to confirm with the artist: titles, years, dimensions, confirmed medium and per-work notes (`content/works.ts`). Name, location, email and social links are set.
+- Placeholders to confirm with the artist: titles, years, dimensions, confirmed medium and per-work notes (`content/works.ts`). Name, location, email, phone and social links are set.
 - No tests, no CI. No `motion` layout animations: `LazyMotion` uses `domAnimation`, so `layout`/`LayoutGroup` are not available.
 
 ## Commands
