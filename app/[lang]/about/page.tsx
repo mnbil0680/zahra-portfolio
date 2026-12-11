@@ -203,19 +203,21 @@ export default async function AboutPage({ params }: Props) {
                 <div>
                   <h3 className="font-display text-h3 font-semibold">{symbol.label[lang]}</h3>
                   <p className="mt-1 text-small text-[var(--fg-muted)]">{symbol.note[lang]}</p>
-                  <p className="mt-2 text-small">
-                    {seenIn.map((work, i) => (
-                      <span key={work.slug}>
-                        {i > 0 && ", "}
-                        <Link
-                          href={localePath(lang, `/works/${work.slug}`)}
-                          className="font-semibold underline decoration-2 underline-offset-2"
-                        >
-                          {work.title[lang]}
-                        </Link>
-                      </span>
-                    ))}
-                  </p>
+                  {seenIn.length > 0 && (
+                    <p className="mt-2 text-small">
+                      {seenIn.map((work, i) => (
+                        <span key={work.slug}>
+                          {i > 0 && ", "}
+                          <Link
+                            href={localePath(lang, `/works/${work.slug}`)}
+                            className="font-semibold underline decoration-2 underline-offset-2"
+                          >
+                            {work.title[lang]}
+                          </Link>
+                        </span>
+                      ))}
+                    </p>
+                  )}
                 </div>
               </li>
             );

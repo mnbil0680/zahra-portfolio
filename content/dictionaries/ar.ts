@@ -58,7 +58,7 @@ export const ar: Dictionary = {
     stats: [
       { value: "+1000", label: "متدربة" },
       { value: "4", label: "معارض" },
-      { value: "5", label: "لوحات" },
+      { value: "4", label: "لوحات" },
     ],
     galleryEyebrow: "الفصل الثاني · اللوحات",
     galleryTitle: "غرفٌ ملوّنة",
@@ -92,7 +92,7 @@ export const ar: Dictionary = {
   works: {
     eyebrow: "المجموعة",
     title: "الأعمال",
-    intro: "خمس لوحات، كل واحدة تُعرض كاملة. صنّفها حسب ما تفكر فيه.",
+    intro: "أربع لوحات، كل واحدة تُعرض كاملة. صنّفها حسب ما تفكر فيه.",
   },
   filters: {
     all: "الكل",

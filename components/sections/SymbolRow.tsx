@@ -54,20 +54,22 @@ export function SymbolRow({ lang, dict }: { lang: Locale; dict: Dictionary }) {
           <>
             <p className="font-display text-h3 font-semibold">{current.label[lang]}</p>
             <p className="mt-2 text-[var(--fg-muted)]">{current.note[lang]}</p>
-            <p className="mt-4 text-small">
-              {dict.symbols.appearsIn}{" "}
-              {seenIn.map((work, i) => (
-                <span key={work.slug}>
-                  {i > 0 && ", "}
-                  <Link
-                    href={localePath(lang, `/works/${work.slug}`)}
-                    className="font-semibold underline decoration-2 underline-offset-2"
-                  >
-                    {work.title[lang]}
-                  </Link>
-                </span>
-              ))}
-            </p>
+            {seenIn.length > 0 && (
+              <p className="mt-4 text-small">
+                {dict.symbols.appearsIn}{" "}
+                {seenIn.map((work, i) => (
+                  <span key={work.slug}>
+                    {i > 0 && ", "}
+                    <Link
+                      href={localePath(lang, `/works/${work.slug}`)}
+                      className="font-semibold underline decoration-2 underline-offset-2"
+                    >
+                      {work.title[lang]}
+                    </Link>
+                  </span>
+                ))}
+              </p>
+            )}
           </>
         )}
       </div>

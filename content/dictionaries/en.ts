@@ -58,7 +58,7 @@ export const en: Dictionary = {
     stats: [
       { value: "1,000+", label: "trainees" },
       { value: "4", label: "exhibitions" },
-      { value: "5", label: "paintings" },
+      { value: "4", label: "paintings" },
     ],
     galleryEyebrow: "Chapter two · The paintings",
     galleryTitle: "Rooms painted in colour",
@@ -92,7 +92,7 @@ export const en: Dictionary = {
   works: {
     eyebrow: "The collection",
     title: "Works",
-    intro: "Five paintings, each shown whole. Filter by what they are thinking about.",
+    intro: "Four paintings, each shown whole. Filter by what they are thinking about.",
   },
   filters: {
     all: "All",

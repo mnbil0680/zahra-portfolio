@@ -59,9 +59,10 @@ public/brand/   Arabic and English wordmarks (dark and light variants)
 ## Replacing artwork and photos
 
 Four works — *Iqra*, *Held by Monsters*, *Two Halves* and *Aura* — use the
-artist's own photographs, cropped to the canvas edge. *Rays* still uses a
-generated stand-in. The portrait and certificates on the About page live in
-`public/artist/`.
+artist's own photographs, cropped to the canvas edge. *Rays* is not in the
+gallery until the artist supplies its photograph; its generated stand-in and
+symbol entry remain in the repository. The portrait and certificates on the
+About page live in `public/artist/`.
 
 1. Crop each photograph to the canvas edge, perspective-correct, remove wall/shadow/paint
    drops, export sRGB (3200 px long edge recommended).
