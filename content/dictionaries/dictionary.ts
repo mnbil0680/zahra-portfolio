@@ -111,11 +111,17 @@ export interface Dictionary {
   };
   about: {
     eyebrow: string;
-    intro: string;
-    statementTitle: string;
-    statement: string[];
-    processTitle: string;
-    process: string[];
+    roles: string;
+    intro: string[];
+    experienceTitle: string;
+    experience: string[];
+    exhibitionsTitle: string;
+    exhibitionsIntro: string;
+    exhibitions: string[];
+    styleTitle: string;
+    style: string[];
+    missionTitle: string;
+    mission: string[];
     atlasTitle: string;
     atlasIntro: string;
   };

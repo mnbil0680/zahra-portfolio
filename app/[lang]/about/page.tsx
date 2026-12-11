@@ -38,38 +38,72 @@ export default async function AboutPage({ params }: Props) {
         <h1 className="mt-4 font-display text-display-lg font-semibold [text-wrap:balance]">
           {site.name[lang]}
         </h1>
-        <p className="mt-6 text-body-lg text-[var(--fg-muted)] [text-wrap:pretty]">
-          {dict.about.intro}
-        </p>
+        <p className="mt-3 font-display text-h3 text-[var(--fg-muted)]">{dict.about.roles}</p>
+        <div className="mt-6 space-y-4 text-body-lg text-[var(--fg-muted)] [text-wrap:pretty]">
+          {dict.about.intro.map((paragraph, i) => (
+            <p key={i}>{paragraph}</p>
+          ))}
+        </div>
       </header>
 
-      <div className="mt-16 grid gap-10 lg:grid-cols-12">
-        <section aria-labelledby="statement-title" className="lg:col-span-7">
-          <h2 id="statement-title" className="font-display text-h2 font-semibold">
-            {dict.about.statementTitle}
+      <div className="mt-16 grid gap-12 lg:grid-cols-12">
+        <section aria-labelledby="experience-title" className="lg:col-span-7">
+          <h2 id="experience-title" className="font-display text-h2 font-semibold">
+            {dict.about.experienceTitle}
           </h2>
-          <div className="mt-6 space-y-4 text-body">
-            {dict.about.statement.map((paragraph, i) => (
+          <ul className="mt-6 space-y-4">
+            {dict.about.experience.map((item) => (
+              <li
+                key={item}
+                className="flex gap-3 border-b-[length:var(--stroke-thin)] border-ink/20 pb-4"
+              >
+                <Sticker variant="diamond" className="mt-1 h-5 w-5 shrink-0" strokeWidth={3} />
+                <span className="text-body">{item}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section aria-labelledby="exhibitions-title" className="lg:col-span-5">
+          <h2 id="exhibitions-title" className="font-display text-h2 font-semibold">
+            {dict.about.exhibitionsTitle}
+          </h2>
+          <p className="mt-4 text-body text-[var(--fg-muted)]">{dict.about.exhibitionsIntro}</p>
+          <ul className="mt-6 space-y-3">
+            {dict.about.exhibitions.map((item) => (
+              <li
+                key={item}
+                className="flex gap-3 border-b-[length:var(--stroke-thin)] border-ink/20 pb-3"
+              >
+                <Sticker variant="sparkle" className="mt-1 h-4 w-4 shrink-0" strokeWidth={3} />
+                <span className="text-body">{item}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
+
+      <div className="mt-16 grid gap-12 lg:grid-cols-2">
+        <section aria-labelledby="style-title">
+          <h2 id="style-title" className="font-display text-h2 font-semibold">
+            {dict.about.styleTitle}
+          </h2>
+          <div className="mt-6 space-y-4 text-body [text-wrap:pretty]">
+            {dict.about.style.map((paragraph, i) => (
               <p key={i}>{paragraph}</p>
             ))}
           </div>
         </section>
 
-        <section aria-labelledby="process-title" className="lg:col-span-5">
-          <h2 id="process-title" className="font-display text-h2 font-semibold">
-            {dict.about.processTitle}
+        <section aria-labelledby="mission-title">
+          <h2 id="mission-title" className="font-display text-h2 font-semibold">
+            {dict.about.missionTitle}
           </h2>
-          <ul className="mt-6 space-y-4">
-            {dict.about.process.map((step) => (
-              <li
-                key={step}
-                className="flex gap-3 border-b-[length:var(--stroke-thin)] border-ink/20 pb-4"
-              >
-                <Sticker variant="diamond" className="mt-1 h-5 w-5 shrink-0" strokeWidth={3} />
-                <span className="text-body">{step}</span>
-              </li>
+          <div className="mt-6 space-y-4 text-body [text-wrap:pretty]">
+            {dict.about.mission.map((paragraph, i) => (
+              <p key={i}>{paragraph}</p>
             ))}
-          </ul>
+          </div>
         </section>
       </div>
 

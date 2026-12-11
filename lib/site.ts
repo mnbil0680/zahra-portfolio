@@ -5,7 +5,12 @@
  */
 export const site = {
   name: {
-    ar: "زهرة", // TODO: artist's full name / signature
+    ar: "زهرة الخليفة",
+    en: "Zahra Al Khalifa",
+  },
+  /** Wordmark only; the full name appears in page titles, About and the footer. */
+  shortName: {
+    ar: "زهرة",
     en: "Zahra",
   },
   tagline: {
@@ -15,8 +20,8 @@ export const site = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   email: "Zahrahk6038@gmail.com",
   location: {
-    ar: "", // TODO: city only, if desired
-    en: "",
+    ar: "الأحساء",
+    en: "Al-Ahsa",
   },
   socials: [
     {

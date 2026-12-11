@@ -35,7 +35,7 @@ export function SiteHeader({ lang, dict }: { lang: Locale; dict: Dictionary }) {
           href={`/${lang}`}
           className="group inline-flex items-baseline gap-2 font-display text-[1.5rem] font-semibold text-ink"
         >
-          <span>{site.name[lang]}</span>
+          <span>{site.shortName[lang]}</span>
           <svg
             aria-hidden
             viewBox="0 0 48 48"

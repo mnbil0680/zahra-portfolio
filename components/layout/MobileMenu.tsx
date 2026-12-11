@@ -44,7 +44,7 @@ export function MobileMenu({ lang, dict }: { lang: Locale; dict: Dictionary }) {
       >
         <div className="flex h-full flex-col">
           <div className="page-shell flex h-16 items-center justify-between">
-            <span className="font-display text-[1.5rem] font-semibold">{site.name[lang]}</span>
+            <span className="font-display text-[1.5rem] font-semibold">{site.shortName[lang]}</span>
             <button
               type="button"
               onClick={() => setOpen(false)}

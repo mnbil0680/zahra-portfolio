@@ -2,7 +2,7 @@ import type { Dictionary } from "@/content/dictionaries/dictionary";
 
 export const en: Dictionary = {
   meta: {
-    siteTitle: "Zahra — Paintings",
+    siteTitle: "Zahra Al Khalifa — Paintings",
     siteDescription:
       "A small gallery of acrylic paintings: painted rooms where every work tints the walls around it.",
     worksTitle: "Works",
@@ -10,7 +10,7 @@ export const en: Dictionary = {
       "All paintings, hung as one wall. Filter by theme: portraits, pattern, faith, emotion.",
     aboutTitle: "About",
     aboutDescription:
-      "About {name}: a painter working in flat colour, thick ink and painted symbols.",
+      "About {name}: a visual artist, drawing instructor and art content creator from Al-Ahsa working in expressionism and cubism.",
     contactTitle: "Contact",
     contactDescription:
       "Get in touch with {name} about paintings, commissions or a studio visit.",
@@ -114,20 +114,39 @@ export const en: Dictionary = {
   },
   about: {
     eyebrow: "The artist",
-    intro:
-      "I paint frontal figures and whole fields of symbols. The faces are simple on purpose: dot eyes, heart-shaped cheeks, a mouth deciding whether to smile. Around them, the colour does the arguing.",
-    statementTitle: "Statement",
-    statement: [
-      "Each painting starts as a room. A wall colour, a ground, a light source — then someone walks into it holding something: a book, a balloon, a monster, nothing at all.",
-      "I keep the vocabulary small and repeat it. Hearts for affection. Lightning for the sudden charge of being alive. Question marks for the parts that stay unanswered. The repetition is not decoration; it is how the paintings think.",
-      "Nothing is polished to gloss. Edges wobble. The canvas weave shows through. I would rather a painting feel made by a hand than finished by a machine.",
+    roles: "Visual artist · Drawing instructor · Art content creator",
+    intro: [
+      "A visual artist, drawing instructor and art content creator from Al-Ahsa. She began her journey with art in childhood and turned a love of drawing into an artistic and teaching practice centred on creativity, self-expression and discovering an artistic identity.",
+      "She has experience leading workshops and art programmes and has trained more than 1,000 participants, working through her art and initiatives to make art a space for expressing feeling, discovering the self and growing creative ability.",
     ],
-    processTitle: "Process",
-    process: [
-      "Acrylic on stretched canvas, worked flat and slow.",
-      "Flat colour first, then the ink line: every shape gets its edge in warm black.",
-      "Patterns are built from one symbol at a time — hearts, eyes, question marks, lightning — until a field holds a feeling.",
-      "Gold is the last thing added, and always the smallest.",
+    experienceTitle: "Artistic and professional experience",
+    experience: [
+      "Trained more than 1,000 participants in drawing and the visual arts.",
+      "Led art and training workshops for a range of age groups.",
+      "Delivered art workshops and activities in collaboration with King Faisal University.",
+      "Ran art activities and workshops at the orphanage (Dar Al-Aytam) and the Kafaat Association.",
+      "Designed interactive art experiences, including teaching character drawing and turning the results into stickers.",
+      "Created and presented art and educational content across digital platforms.",
+      "Works on developing artistic skills and helping artists discover their own styles and artistic identities.",
+    ],
+    exhibitionsTitle: "Exhibitions and participations",
+    exhibitionsIntro: "Selected exhibitions and art events include:",
+    exhibitions: [
+      "“Ihsas” exhibition — Jeddah.",
+      "“Wanna Tifla” exhibition — Santop.",
+      "“Sketch” arts exhibition.",
+      "“Masahat Al-Taghreed” arts exhibition.",
+      "Participations in local art competitions and events.",
+    ],
+    styleTitle: "Approach and style",
+    style: [
+      "Her work centres on the visual arts and on expressing human experience, emotion, and psychological and social questions, using drawing, colour and materials to explore the relationship between a person and the self.",
+      "Her practice leans toward expressionism and cubism, and she works in a range of media including acrylics.",
+    ],
+    missionTitle: "Mission and vision",
+    mission: [
+      "She believes art is not merely a skill or the production of a beautiful painting, but a space for understanding the self, expressing feeling and discovering identity. She embraces “healing through art” as a means of expression and self-support — not a substitute for medical or psychological treatment.",
+      "She hopes to widen art’s reach through training, workshops and art content, inspiring people to discover the artist within and develop their own artistic signature.",
     ],
     atlasTitle: "Symbol atlas",
     atlasIntro:
