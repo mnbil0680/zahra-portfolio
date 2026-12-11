@@ -74,7 +74,7 @@ const works = {
   },
 
   // 3:4 portrait, charcoal ground, rainbow, girl among monsters
-  "held-by-monsters": () => {
+  "perfect-depression": () => {
     const W = 1200, H = 1600;
     const monster = (x, y, r, c) => `
       <g>
@@ -113,7 +113,7 @@ const works = {
   },
 
   // 1:1 patchwork panels + split face
-  "two-halves": () => {
+  union: () => {
     const W = 1400, H = 1400;
     const heartTile = (x, y, s, bg, fg) => `<rect x="${x}" y="${y}" width="${s}" height="${s}" fill="${bg}"/>${heart(x + s / 2, y + s / 2, s * 0.22, fg, 4)}${[0.18, 0.82].map((f) => `<circle cx="${x + s * f}" cy="${y + s * (f === 0.18 ? 0.16 : 0.84)}" r="${s * 0.035}" fill="${CREAM}"/>`).join("")}`;
     const dotsTile = (x, y, s, bg, fg) => `<rect x="${x}" y="${y}" width="${s}" height="${s}" fill="${bg}"/>${Array.from({ length: 9 }, (_, i) => `<circle cx="${x + s * (0.2 + (i % 3) * 0.3)}" cy="${y + s * (0.2 + Math.floor(i / 3) * 0.3)}" r="${s * 0.05}" fill="${fg}"/>`).join("")}`;
@@ -158,7 +158,7 @@ const works = {
   },
 
   // 5:8 tall, ray burst, faces at edges
-  rays: () => {
+  liberation: () => {
     const W = 1250, H = 2000, cx = W / 2, cy = 1300;
     const bands = ["#D98A92", "#F28C28", "#EBDD8F", "#A8E0D0", "#4AA3D8", "#C77DB5", "#4AA3D8", "#A8E0D0", "#EBDD8F", "#F28C28", "#D98A92"];
     const rays = bands.map((c, i) => {
@@ -192,7 +192,7 @@ const works = {
   },
 
   // 5:4 landscape, grey brushed ground, flame aura
-  aura: () => {
+  passion: () => {
     const W = 1600, H = 1280;
     const flame = (s, fill) => `<path transform="translate(800 640) scale(${s}) translate(-100 -130)" d="M100 0 C130 40 190 90 190 170 C190 230 150 260 100 260 C50 260 10 230 10 170 C10 90 70 40 100 0Z" fill="${fill}"/>`;
     return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
@@ -214,10 +214,10 @@ const works = {
 
 const SIZES = {
   iqra: [1600, 1280],
-  "held-by-monsters": [1200, 1600],
-  "two-halves": [1400, 1400],
-  rays: [1250, 2000],
-  aura: [1600, 1280],
+  "perfect-depression": [1200, 1600],
+  union: [1400, 1400],
+  liberation: [1250, 2000],
+  passion: [1600, 1280],
 };
 
 for (const [slug, build] of Object.entries(works)) {

@@ -3,7 +3,7 @@ import type { Locale } from "@/lib/i18n";
 /** A value that exists once per language. */
 export type Localized<T> = Record<Locale, T>;
 
-export type RoomSlug = "iqra" | "held-by-monsters" | "two-halves" | "rays" | "aura";
+export type RoomSlug = "iqra" | "perfect-depression" | "union" | "passion" | "liberation";
 
 export type WorkTag = "portrait" | "pattern" | "faith" | "emotion";
 

@@ -255,28 +255,28 @@ body::after {
   --room-pop: #c79a3b;
 }
 
-[data-room="held-by-monsters"] {
+[data-room="perfect-depression"] {
   --room-bg: #3b3e40;
   --room-fg: #f6f1e3;
   --room-accent: #f5e62e;
   --room-pop: #d61f3a;
 }
 
-[data-room="two-halves"] {
+[data-room="union"] {
   --room-bg: #2e9e87;
   --room-fg: #14110f;
   --room-accent: #f28c28;
   --room-pop: #d61f3a;
 }
 
-[data-room="rays"] {
+[data-room="liberation"] {
   --room-bg: #c77db5;
   --room-fg: #14110f;
   --room-accent: #f5e62e;
   --room-pop: #4aa3d8;
 }
 
-[data-room="aura"] {
+[data-room="passion"] {
   --room-bg: #8e9092;
   --room-fg: #14110f;
   --room-accent: #e8731f;
@@ -284,7 +284,7 @@ body::after {
 }
 
 /* On dark rooms the focus ring switches to sunshine */
-[data-room="held-by-monsters"] :where(a, button, [role="button"], summary):focus-visible {
+[data-room="perfect-depression"] :where(a, button, [role="button"], summary):focus-visible {
   outline-color: var(--color-sunshine);
 }
 

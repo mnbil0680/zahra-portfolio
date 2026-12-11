@@ -21,16 +21,16 @@ type PlanetLayout = {
 const layout: PlanetLayout[] = [
   { slug: "iqra", angle: 18, inset: 6, width: "w-[22%]", duration: 64, tilt: "-rotate-3" },
   {
-    slug: "held-by-monsters",
+    slug: "perfect-depression",
     angle: 78,
     inset: 16,
     width: "w-[21%]",
     duration: 44,
     tilt: "rotate-2",
   },
-  { slug: "two-halves", angle: 138, inset: 6, width: "w-[22%]", duration: 76, tilt: "rotate-3" },
-  { slug: "rays", angle: 198, inset: 16, width: "w-[21%]", duration: 70, tilt: "-rotate-2" },
-  { slug: "aura", angle: 258, inset: 6, width: "w-[22%]", duration: 52, tilt: "rotate-2" },
+  { slug: "union", angle: 138, inset: 6, width: "w-[22%]", duration: 76, tilt: "rotate-3" },
+  { slug: "passion", angle: 198, inset: 16, width: "w-[21%]", duration: 70, tilt: "-rotate-2" },
+  { slug: "liberation", angle: 258, inset: 6, width: "w-[22%]", duration: 52, tilt: "rotate-2" },
 ];
 
 type Props = {

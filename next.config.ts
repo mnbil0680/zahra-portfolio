@@ -1,6 +1,30 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  async redirects() {
+    return [
+      {
+        source: "/:lang(ar|en)/works/held-by-monsters",
+        destination: "/:lang/works/perfect-depression",
+        permanent: true,
+      },
+      {
+        source: "/:lang(ar|en)/works/two-halves",
+        destination: "/:lang/works/union",
+        permanent: true,
+      },
+      {
+        source: "/:lang(ar|en)/works/aura",
+        destination: "/:lang/works/passion",
+        permanent: true,
+      },
+      {
+        source: "/:lang(ar|en)/works/rays",
+        destination: "/:lang/works/liberation",
+        permanent: true,
+      },
+    ];
+  },
   experimental: {
     agentFeedback: true,
     globalNotFound: true,

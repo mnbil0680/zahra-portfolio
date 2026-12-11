@@ -16,7 +16,7 @@ import { site } from "@/lib/site";
 export async function Hero() {
   const lang = await currentLocale();
   const dict = getDictionary(lang);
-  const orbitWorks = (["iqra", "held-by-monsters", "two-halves", "rays", "aura"] as const).flatMap(
+  const orbitWorks = (["iqra", "perfect-depression", "union", "passion", "liberation"] as const).flatMap(
     (slug) => {
       const work = getWork(slug);
       return work ? [localizeWork(work, lang)] : [];

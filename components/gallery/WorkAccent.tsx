@@ -21,7 +21,7 @@ export function WorkAccent({ slug }: { slug: RoomSlug }) {
     );
   }
 
-  if (slug === "rays") {
+  if (slug === "liberation") {
     return (
       <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
         <span className="twinkle absolute left-[8%] top-[18%] block size-8 text-sunshine">
@@ -37,7 +37,7 @@ export function WorkAccent({ slug }: { slug: RoomSlug }) {
     );
   }
 
-  if (slug === "held-by-monsters") {
+  if (slug === "perfect-depression") {
     return (
       <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
         <span className="balloon absolute left-[6%] top-[20%] block size-10 text-crimson">

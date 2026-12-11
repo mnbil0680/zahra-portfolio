@@ -58,9 +58,10 @@ public/brand/   Arabic and English wordmarks (dark and light variants)
 
 ## Replacing artwork and photos
 
-Five works — *Iqra*, *Held by Monsters*, *Two Halves*, *Rays* and *Aura* — use
-the artist's own photographs, cropped to the canvas edge. The portrait and
-certificates on the About page live in `public/artist/`.
+Five works — *Iqra*, *The Perfect Depressed Girl*, *The Union of Femininity and
+Masculinity*, *Passion* and *Liberation* — use the artist's own photographs,
+cropped to the canvas edge. The portrait and certificates on the About page
+live in `public/artist/`.
 
 1. Crop each photograph to the canvas edge, perspective-correct, remove wall/shadow/paint
    drops, export sRGB (3200 px long edge recommended).
@@ -74,12 +75,14 @@ certificates on the About page live in `public/artist/`.
 
 `content/works.ts` and `content/artist.ts` mark remaining guesses:
 
-- real titles, years, dimensions, confirmed medium and per-work notes
+- years, dimensions and confirmed medium
 - certificate captions were read from the certificate photographs; confirm the names
-- **Arabic copy is a first draft** in `content/dictionaries/ar.ts`, `content/works.ts`
-  and `content/symbols.ts`; proofread it in the artist's voice.
-- **Qur'an 96:1–5 for *Iqra* is intentionally absent.** It is only rendered when
-  `iqra.text` is set, and must be verified (full text, correct diacritics) first.
+- **Arabic copy** has been revised from the artist's own texts in `content/works.ts`;
+  the remaining interface copy in `content/dictionaries/ar.ts` and
+  `content/symbols.ts` still needs her proofread.
+- **Qur'an 96:1 for *Iqra*** is rendered exactly as the artist supplied it in
+  `iqra.text`. Do not add guessed diacritics or extend the verse without her
+  confirmation.
 
 ## Notes
 

@@ -94,10 +94,10 @@ Each work sets four CSS variables on its page wrapper. Body copy still sits on `
 | Work | `--room-bg` | `--room-fg` | `--room-accent` | `--room-pop` |
 |---|---|---|---|---|
 | `iqra` | `#6BBF7A` leaf | `#14110F` | `#A9C6E8` beam | `#C79A3B` gold |
-| `held-by-monsters` | `#3B3E40` charcoal | `#F6F1E3` cream | `#F5E62E` sunshine | `#D61F3A` crimson |
-| `two-halves` | `#2E9E87` teal | `#14110F` | `#F28C28` orange | `#D61F3A` crimson |
-| `rays` | `#C77DB5` mauve | `#14110F` | `#F5E62E` sunshine | `#4AA3D8` sky |
-| `aura` | `#8E9092` slate | `#14110F` | `#E8731F` flame | `#D9992B` ochre |
+| `perfect-depression` | `#3B3E40` charcoal | `#F6F1E3` cream | `#F5E62E` sunshine | `#D61F3A` crimson |
+| `union` | `#2E9E87` teal | `#14110F` | `#F28C28` orange | `#D61F3A` crimson |
+| `liberation` | `#C77DB5` mauve | `#14110F` | `#F5E62E` sunshine | `#4AA3D8` sky |
+| `passion` | `#8E9092` slate | `#14110F` | `#E8731F` flame | `#D9992B` ochre |
 
 Contrast check (approx.): ink on leaf 8.4:1, on mauve 6.3:1, on teal 5.7:1, on slate ≈ 5.9:1; cream on charcoal 9.7:1.
 
@@ -624,11 +624,11 @@ body {
 }
 
 /* Room themes */
-[data-room="iqra"]             { --room-bg:#6BBF7A; --room-fg:#14110F; --room-accent:#A9C6E8; --room-pop:#C79A3B; }
-[data-room="held-by-monsters"] { --room-bg:#3B3E40; --room-fg:#F6F1E3; --room-accent:#F5E62E; --room-pop:#D61F3A; }
-[data-room="two-halves"]       { --room-bg:#2E9E87; --room-fg:#14110F; --room-accent:#F28C28; --room-pop:#D61F3A; }
-[data-room="rays"]             { --room-bg:#C77DB5; --room-fg:#14110F; --room-accent:#F5E62E; --room-pop:#4AA3D8; }
-[data-room="aura"]             { --room-bg:#8E9092; --room-fg:#14110F; --room-accent:#E8731F; --room-pop:#D9992B; }
+[data-room="iqra"]               { --room-bg:#6BBF7A; --room-fg:#14110F; --room-accent:#A9C6E8; --room-pop:#C79A3B; }
+[data-room="perfect-depression"] { --room-bg:#3B3E40; --room-fg:#F6F1E3; --room-accent:#F5E62E; --room-pop:#D61F3A; }
+[data-room="union"]              { --room-bg:#2E9E87; --room-fg:#14110F; --room-accent:#F28C28; --room-pop:#D61F3A; }
+[data-room="liberation"]         { --room-bg:#C77DB5; --room-fg:#14110F; --room-accent:#F5E62E; --room-pop:#4AA3D8; }
+[data-room="passion"]            { --room-bg:#8E9092; --room-fg:#14110F; --room-accent:#E8731F; --room-pop:#D9992B; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

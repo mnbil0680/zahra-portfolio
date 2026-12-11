@@ -15,10 +15,10 @@ export async function TheWall() {
 
   const works = [
     getWork("iqra")!,
-    getWork("held-by-monsters")!,
-    getWork("two-halves")!,
-    getWork("rays")!,
-    getWork("aura")!,
+    getWork("perfect-depression")!,
+    getWork("union")!,
+    getWork("passion")!,
+    getWork("liberation")!,
   ].map((work) => localizeWork(work, lang));
 
   return (
