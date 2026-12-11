@@ -46,7 +46,7 @@ components/
   gallery/      PatchworkGrid, WorkCard, Lightbox, PaletteStrip, WorkNav, filters
   layout/       SiteHeader, MobileMenu, LanguageSwitcher, Footer
   motion/       MotionProvider (LazyMotion), Reveal, Parallax, Magnetic, ScrollProgress
-  sections/     Hero, AboutTeaser, TheWall, Achievements, SymbolRow, ContactStrip, WorkDetail
+  sections/     Hero, AboutTeaser, TheWall, Achievements, SymbolRow, WorkDetail
   ui/           Button, NavLink, Sticker, SocialLinks, SocialIcon, LoadingMark
 content/        works.ts, symbols.ts, artist.ts, brand.ts, dictionaries/{ar,en}.ts, image-meta.json (generated)
 lib/            site.ts, types.ts, i18n.ts, locale.ts, seo.ts, localize.ts, image.ts, glyphs.ts, cn.ts
