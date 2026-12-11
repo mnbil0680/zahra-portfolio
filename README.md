@@ -48,31 +48,34 @@ components/
   motion/       MotionProvider (LazyMotion), Reveal, Parallax, Magnetic
   sections/     Hero, TheWall, AboutTeaser, SymbolRow, ContactStrip, WorkDetail
   ui/           Button, NavLink, Sticker, LoadingMark
-content/        works.ts, symbols.ts, dictionaries/{ar,en}.ts, image-meta.json (generated)
+content/        works.ts, symbols.ts, artist.ts, dictionaries/{ar,en}.ts, image-meta.json (generated)
 lib/            site.ts, types.ts, i18n.ts, locale.ts, seo.ts, localize.ts, image.ts, glyphs.ts, cn.ts
 scripts/        generate-placeholders.mjs, prepare-images.mjs
-public/works/   one folder per painting: cover.png, detail-1.png, detail-2.png
+public/works/   one folder per painting: cover + two details
+public/artist/  About portrait and certificate photographs
 ```
 
-## Replace the stand-in paintings
+## Replacing artwork and photos
 
-The images in `public/works/` are **generated placeholders** that follow each
-painting's palette and motifs. To use the real work:
+Four works — *Iqra*, *Held by Monsters*, *Two Halves* and *Aura* — use the
+artist's own photographs, cropped to the canvas edge. *Rays* still uses a
+generated stand-in. The portrait and certificates on the About page live in
+`public/artist/`.
 
 1. Crop each photograph to the canvas edge, perspective-correct, remove wall/shadow/paint
    drops, export sRGB (3200 px long edge recommended).
-2. Overwrite `public/works/<slug>/cover.png`, `detail-1.png`, `detail-2.png`
-   (JPEG/WebP also work — update the paths in `content/works.ts` if extensions change).
-3. Run `bun run prepare` to refresh intrinsic sizes and blur placeholders.
+2. Overwrite `public/works/<slug>/cover.jpeg`, `detail-1.jpeg`, `detail-2.jpeg`
+   (JPEG/WebP/PNG all work — update the paths in `content/works.ts` if extensions change).
+3. Run `bun run prepare` to refresh intrinsic sizes and blur placeholders; it scans
+   both `public/works/` and `public/artist/`.
 4. `bun run build` — a missing image or alt text fails loudly.
 
 ## Content still to confirm
 
-`lib/site.ts` and `content/works.ts` mark every placeholder with `TODO`:
+`content/works.ts` and `content/artist.ts` mark remaining guesses:
 
 - real titles, years, dimensions, confirmed medium and per-work notes
-- real titles, years, dimensions, confirmed medium
-- one short note per work
+- certificate captions were read from the certificate photographs; confirm the names
 - **Arabic copy is a first draft** in `content/dictionaries/ar.ts`, `content/works.ts`
   and `content/symbols.ts`; proofread it in the artist's voice.
 - **Qur'an 96:1–5 for *Iqra* is intentionally absent.** It is only rendered when

@@ -148,6 +148,9 @@ export const en: Dictionary = {
       "She believes art is not merely a skill or the production of a beautiful painting, but a space for understanding the self, expressing feeling and discovering identity. She embraces “healing through art” as a means of expression and self-support — not a substitute for medical or psychological treatment.",
       "She hopes to widen art’s reach through training, workshops and art content, inspiring people to discover the artist within and develop their own artistic signature.",
     ],
+    certificationsTitle: "Certifications",
+    certificationsIntro:
+      "Certificates from exhibitions and training programmes she has taken part in.",
     atlasTitle: "Symbol atlas",
     atlasIntro:
       "The alphabet the paintings share. Each symbol is only ever itself — but it keeps coming back.",

@@ -1,12 +1,16 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { certifications, portrait } from "@/content/artist";
 import { symbols } from "@/content/symbols";
 import { works } from "@/content/works";
 import { symbolGlyph } from "@/lib/glyphs";
 import { Sticker } from "@/components/ui/Sticker";
+import { LightboxTrigger } from "@/components/gallery/LightboxTrigger";
 import { getDictionary } from "@/content/dictionaries";
-import { isLocale, localePath } from "@/lib/i18n";
+import { dirOf, format, isLocale, localePath } from "@/lib/i18n";
+import { localizeImage } from "@/lib/localize";
 import { pageMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
 
@@ -30,20 +34,40 @@ export default async function AboutPage({ params }: Props) {
   if (!isLocale(lang)) notFound();
 
   const dict = getDictionary(lang);
+  const certImages = certifications.map((cert) => localizeImage(cert.image, lang));
 
   return (
     <div className="page-shell py-16 lg:py-24">
-      <header className="max-w-[64ch]">
-        <p className="label text-[var(--fg-muted)]">{dict.about.eyebrow}</p>
-        <h1 className="mt-4 font-display text-display-lg font-semibold [text-wrap:balance]">
-          {site.name[lang]}
-        </h1>
-        <p className="mt-3 font-display text-h3 text-[var(--fg-muted)]">{dict.about.roles}</p>
-        <div className="mt-6 space-y-4 text-body-lg text-[var(--fg-muted)] [text-wrap:pretty]">
-          {dict.about.intro.map((paragraph, i) => (
-            <p key={i}>{paragraph}</p>
-          ))}
+      <header className="grid gap-10 lg:grid-cols-12 lg:items-start">
+        <div className="max-w-[64ch] lg:col-span-8">
+          <p className="label text-[var(--fg-muted)]">{dict.about.eyebrow}</p>
+          <h1 className="mt-4 font-display text-display-lg font-semibold [text-wrap:balance]">
+            {site.name[lang]}
+          </h1>
+          <p className="mt-3 font-display text-h3 text-[var(--fg-muted)]">{dict.about.roles}</p>
+          <div className="mt-6 space-y-4 text-body-lg text-[var(--fg-muted)] [text-wrap:pretty]">
+            {dict.about.intro.map((paragraph, i) => (
+              <p key={i}>{paragraph}</p>
+            ))}
+          </div>
         </div>
+
+        <figure className="w-full max-w-[18rem] border-[length:var(--stroke)] border-ink bg-cream p-3 shadow-canvas lg:col-span-4 lg:justify-self-end">
+          <div className="relative aspect-[4/5] overflow-hidden bg-wall">
+            <Image
+              src={portrait.src}
+              alt={portrait.alt[lang]}
+              fill
+              sizes="(min-width: 1024px) 18rem, 70vw"
+              placeholder="blur"
+              blurDataURL={portrait.blurDataURL}
+              className="object-cover"
+            />
+          </div>
+          <figcaption className="label mt-3 text-center text-[var(--fg-muted)]">
+            {site.name[lang]}
+          </figcaption>
+        </figure>
       </header>
 
       <div className="mt-16 grid gap-12 lg:grid-cols-12">
@@ -106,6 +130,48 @@ export default async function AboutPage({ params }: Props) {
           </div>
         </section>
       </div>
+
+      <section aria-labelledby="certifications-title" className="mt-24">
+        <h2 id="certifications-title" className="font-display text-h2 font-semibold">
+          {dict.about.certificationsTitle}
+        </h2>
+        <p className="mt-4 max-w-[60ch] text-body-lg text-[var(--fg-muted)]">
+          {dict.about.certificationsIntro}
+        </p>
+
+        <ul className="mt-10 grid gap-6 sm:grid-cols-2">
+          {certifications.map((cert, i) => {
+            const image = localizeImage(cert.image, lang);
+            return (
+              <li
+                key={cert.image.src}
+                className="border-[length:var(--stroke)] border-ink bg-cream p-3"
+              >
+                <LightboxTrigger
+                  images={certImages}
+                  startIndex={i}
+                  label={format(dict.work.viewFullSize, { title: cert.title[lang] })}
+                  labels={dict.viewer}
+                  dir={dirOf(lang)}
+                >
+                  <div className="relative aspect-[4/3] overflow-hidden border-[length:var(--stroke-thin)] border-ink/20 bg-wall">
+                    <Image
+                      src={image.src}
+                      alt={image.alt}
+                      fill
+                      sizes="(min-width: 640px) 45vw, 90vw"
+                      placeholder="blur"
+                      blurDataURL={image.blurDataURL}
+                      className="object-contain"
+                    />
+                  </div>
+                </LightboxTrigger>
+                <p className="mt-3 text-small font-semibold">{cert.title[lang]}</p>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
 
       <section aria-labelledby="atlas-title" className="mt-24">
         <h2 id="atlas-title" className="font-display text-h2 font-semibold">

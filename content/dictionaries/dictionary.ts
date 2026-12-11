@@ -122,6 +122,8 @@ export interface Dictionary {
     style: string[];
     missionTitle: string;
     mission: string[];
+    certificationsTitle: string;
+    certificationsIntro: string;
     atlasTitle: string;
     atlasIntro: string;
   };

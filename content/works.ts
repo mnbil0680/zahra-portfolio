@@ -1,5 +1,5 @@
 import type { Work } from "@/lib/types";
-import { workImage } from "@/lib/image";
+import { imageSource } from "@/lib/image";
 
 /**
  * Content is typed so a missing alt text, palette, ratio or one of the two
@@ -35,18 +35,18 @@ export const works: Work[] = [
       ],
     },
     tags: ["portrait", "faith"],
-    image: workImage("/works/iqra/cover.png", {
+    image: imageSource("/works/iqra/cover.jpeg", {
       ar: "لوحة لفتاة بشعر بني طويل وثوب أبيض، مغمضة العينين، تحمل كتابًا ورديًا. ينزل شعاع أزرق فاتح من نص عربي نحوها من أعلى. طيور بيضاء تغني من أغصان بنية بأوراق ذهبية على خلفية خضراء مخططة.",
       en: "Painting of a girl with long brown hair and a white dress, eyes closed, holding a pink book. A pale-blue beam of Arabic text comes down toward her from the top edge. White birds sing from brown branches with gold leaves against a streaky green background.",
     }),
     details: [
-      workImage("/works/iqra/detail-1.png", {
+      imageSource("/works/iqra/detail-1.jpeg", {
         ar: "منظر قريب لوجه الفتاة: بشرة صفراء، عينان مغمضتان برموش، ووجنتان ورديتان على شكل قلب، وقلب ذهبي صغير على الذقن.",
         en: "Close-up of the girl's face: yellow skin, closed lashed eyes, heart-shaped pink cheeks and a small gold heart on the chin.",
       }),
-      workImage("/works/iqra/detail-2.png", {
-        ar: "منظر قريب للكتاب الوردي بكعبه الذهبي والثوب الأبيض تحت شعاع الضوء.",
-        en: "Close-up of the pink book with a gold spine and the white dress below the beam of light.",
+      imageSource("/works/iqra/detail-2.jpeg", {
+        ar: "منظر قريب للشعاع الأزرق الفاتح وقد كُتب عليه النص العربي، والطيور البيضاء والأغصان على الخلفية الخضراء.",
+        en: "Close-up of the pale-blue beam carrying the Arabic text, with white birds and branches on the green background.",
       }),
     ],
     palette: ["#6BBF7A", "#A9C6E8", "#5A2418", "#C79A3B", "#F6F1E3"],
@@ -76,18 +76,18 @@ export const works: Work[] = [
       ],
     },
     tags: ["portrait", "emotion"],
-    image: workImage("/works/held-by-monsters/cover.png", {
+    image: imageSource("/works/held-by-monsters/cover.jpeg", {
       ar: "لوحة على قماش رمادي داكن. فتاة بشعر كستنائي ووجه تغطيه نقاط حمراء صغيرة وخيوط ذهبية عبر فمها ودموع زرقاء، تقف بين وحوش ملوّنة مبتسمة وبالونات وقلوب حمراء، تحت قوس قزح سميك الخطوط.",
       en: "Painting on a dark grey canvas. A girl with auburn hair, a face covered in small red dots, golden stitches across her mouth and blue tears stands among colourful smiling monsters, balloons and red hearts, beneath a thick-outlined rainbow.",
     }),
     details: [
-      workImage("/works/held-by-monsters/detail-1.png", {
+      imageSource("/works/held-by-monsters/detail-1.jpeg", {
         ar: "منظر قريب لوجه الفتاة بفم مخيط ودموع زرقاء ونمش أحمر.",
         en: "Close-up of the girl's face with stitched mouth, blue tears and red freckles.",
       }),
-      workImage("/works/held-by-monsters/detail-2.png", {
-        ar: "منظر قريب لوحش بنفسجي بقرون وعيون مستديرة بجانب خيط بالون.",
-        en: "Close-up of a purple monster with horns and round eyes beside a balloon string.",
+      imageSource("/works/held-by-monsters/detail-2.jpeg", {
+        ar: "منظر قريب من أسفل اللوحة: وحش وردي مبتسم، وكعكة محشوة بعيون، ووحشان أخضر وأحمر، وقلب أحمر على الخلفية الرمادية.",
+        en: "Close-up of the lower part of the painting: a smiling pink monster, a sprinkle doughnut with eyes, green and red monsters, and a red heart on the grey ground.",
       }),
     ],
     palette: ["#3B3E40", "#D61F3A", "#F5E62E", "#4AA3D8", "#F6F1E3"],
@@ -118,18 +118,18 @@ export const works: Work[] = [
     },
     tags: ["portrait", "pattern"],
     featured: true,
-    image: workImage("/works/two-halves/cover.png", {
+    image: imageSource("/works/two-halves/cover.jpeg", {
       ar: "لوحة مربعة لوجه مقسوم في المنتصف: النصف الأيسر أصفر بشعر أسود وعين بنية كبيرة وشارب؛ والنصف الأيمن أزرق بشعر أحمر وعين مغمضة برموش وشفاه حمراء. حوله لوحات مستطيلة من القلوب والنقاط والصواعق والمعينات.",
       en: "Square painting of a face split down the middle: the left half yellow with black hair, one large brown eye and a moustache; the right half blue with red hair, a closed lashed eye and red lips. Around it are rectangular panels of hearts, dots, lightning bolts and diamonds.",
     }),
     details: [
-      workImage("/works/two-halves/detail-1.png", {
+      imageSource("/works/two-halves/detail-1.jpeg", {
         ar: "منظر قريب للوجه المقسوم: عين بنية مفتوحة على النصف الأصفر، وعين مغمضة على النصف الأزرق.",
         en: "Close-up of the split face: one open brown eye on the yellow half, one closed eye on the blue half.",
       }),
-      workImage("/works/two-halves/detail-2.png", {
-        ar: "منظر قريب للوحات المحيطة: قلوب قرمزية بحلقات وردية ونقاط كريمية.",
-        en: "Close-up of the surrounding panels: crimson hearts with rose rings and cream dots.",
+      imageSource("/works/two-halves/detail-2.jpeg", {
+        ar: "منظر قريب للنصف الأيمن من الوجه الأزرق والشعر الأحمر، وإلى جانبه لوحة القلوب الوردية وعلامات استفهام سوداء.",
+        en: "Close-up of the blue right half of the face and red hair, beside the pink hearts panel and black question marks.",
       }),
     ],
     palette: ["#A24A9A", "#D61F3A", "#EBDD8F", "#4C8FBF", "#2E9E87"],
@@ -159,16 +159,16 @@ export const works: Work[] = [
       ],
     },
     tags: ["portrait", "pattern", "emotion"],
-    image: workImage("/works/rays/cover.png", {
+    image: imageSource("/works/rays/cover.png", {
       ar: "لوحة طويلة لفتاة مبتسمة بشعر ذهبي مجعّد وثوب كحلي، وفوق رأسها شخصية زرقاء صغيرة تحمل علامة اللانهاية. أشعة باستيلية تنفجر إلى الأعلى حول ستة وجوه كبيرة تنظر من الحواف.",
       en: "Tall painting of a smiling girl with curly golden hair and a navy dress, with a small blue figure marked with an infinity sign above her head. Pastel rays burst upward past six large faces looking in from the edges.",
     }),
     details: [
-      workImage("/works/rays/detail-1.png", {
+      imageSource("/works/rays/detail-1.png", {
         ar: "منظر قريب لوجه الفتاة المبتسم المغمض العينين بوجنات على شكل قلب تحت مروحة الأشعة.",
         en: "Close-up of the girl's closed smiling face with heart-shaped cheeks beneath the ray fan.",
       }),
-      workImage("/works/rays/detail-2.png", {
+      imageSource("/works/rays/detail-2.png", {
         ar: "منظر قريب للوجوه المحيطة والبريق المتناثر في الأشعة.",
         en: "Close-up of the surrounding faces and the sparkles scattered through the rays.",
       }),
@@ -200,18 +200,18 @@ export const works: Work[] = [
       ],
     },
     tags: ["portrait", "emotion"],
-    image: workImage("/works/aura/cover.png", {
+    image: imageSource("/works/aura/cover.jpeg", {
       ar: "لوحة لفتاة مبتسمة مغمضة العينين ووجناتها على شكل قلب، ذراعاها مفتوحتان في ثوب أبيض بياقة وحزام تركوازي، تحيط بها هالة لهبية متعددة الطبقات من الأحمر والبرتقالي والعنبري على خلفية رمادية بعلامات فرشاة ذهبية.",
       en: "Painting of a smiling girl with closed eyes and heart-shaped cheeks, arms stretched wide in a white dress with a teal collar and belt, surrounded by a layered red, orange and amber flame-shaped glow against a grey background with gold brush marks.",
     }),
     details: [
-      workImage("/works/aura/detail-1.png", {
+      imageSource("/works/aura/detail-1.jpeg", {
         ar: "منظر قريب لوجه الفتاة الأصفر الليموني وعينيها المغمضتين ووجنتيها على شكل قلب.",
         en: "Close-up of the girl's lemon-yellow face, closed eyes and heart cheeks.",
       }),
-      workImage("/works/aura/detail-2.png", {
-        ar: "منظر قريب لأشرطة اللهب المتداخلة الحمراء والبرتقالية والعنبرية خلفها.",
-        en: "Close-up of the nested red, orange and amber flame bands behind her.",
+      imageSource("/works/aura/detail-2.jpeg", {
+        ar: "منظر قريب للثوب الأبيض بياقته وحزامه التركوازيين ويديها المفتوحتين.",
+        en: "Close-up of the white dress with its teal collar and belt, and her open hands.",
       }),
     ],
     palette: ["#8E9092", "#B3121F", "#E8731F", "#F28C28", "#D9992B"],
