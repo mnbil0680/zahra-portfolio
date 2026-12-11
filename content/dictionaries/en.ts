@@ -186,9 +186,6 @@ export const en: Dictionary = {
     certificationsTitle: "Certifications",
     certificationsIntro:
       "Certificates from exhibitions and training programmes she has taken part in.",
-    atlasTitle: "Symbol atlas",
-    atlasIntro:
-      "The alphabet the paintings share. Each symbol is only ever itself — but it keeps coming back.",
   },
   contact: {
     eyebrow: "Contact",

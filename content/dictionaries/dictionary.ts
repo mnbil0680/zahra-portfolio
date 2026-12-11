@@ -147,8 +147,6 @@ export interface Dictionary {
     mission: string[];
     certificationsTitle: string;
     certificationsIntro: string;
-    atlasTitle: string;
-    atlasIntro: string;
   };
   contact: {
     eyebrow: string;

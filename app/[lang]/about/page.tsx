@@ -1,15 +1,11 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { certifications, portrait } from "@/content/artist";
-import { symbols } from "@/content/symbols";
-import { works } from "@/content/works";
-import { symbolGlyph } from "@/lib/glyphs";
 import { Sticker } from "@/components/ui/Sticker";
 import { LightboxTrigger } from "@/components/gallery/LightboxTrigger";
 import { getDictionary } from "@/content/dictionaries";
-import { dirOf, format, isLocale, localePath } from "@/lib/i18n";
+import { dirOf, format, isLocale } from "@/lib/i18n";
 import { localizeImage } from "@/lib/localize";
 import { pageMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
@@ -171,54 +167,6 @@ export default async function AboutPage({ params }: Props) {
                   </div>
                 </LightboxTrigger>
                 <p className="mt-3 text-small font-semibold">{cert.title[lang]}</p>
-              </li>
-            );
-          })}
-        </ul>
-      </section>
-
-      <section aria-labelledby="atlas-title" className="mt-24">
-        <h2 id="atlas-title" className="font-display text-h2 font-semibold">
-          {dict.about.atlasTitle}
-        </h2>
-        <p className="mt-4 max-w-[60ch] text-body-lg text-[var(--fg-muted)]">
-          {dict.about.atlasIntro}
-        </p>
-
-        <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {symbols.map((symbol) => {
-            const seenIn = works.filter((work) => symbol.works.includes(work.slug));
-            return (
-              <li
-                key={symbol.key}
-                className="flex gap-4 border-[length:var(--stroke)] border-ink bg-cream p-5"
-              >
-                <span className="grid size-12 shrink-0 place-items-center rounded-full border-[length:var(--stroke)] border-ink bg-wall">
-                  <Sticker
-                    variant={symbolGlyph[symbol.key]}
-                    className="h-6 w-6"
-                    strokeWidth={2.5}
-                  />
-                </span>
-                <div>
-                  <h3 className="font-display text-h3 font-semibold">{symbol.label[lang]}</h3>
-                  <p className="mt-1 text-small text-[var(--fg-muted)]">{symbol.note[lang]}</p>
-                  {seenIn.length > 0 && (
-                    <p className="mt-2 text-small">
-                      {seenIn.map((work, i) => (
-                        <span key={work.slug}>
-                          {i > 0 && ", "}
-                          <Link
-                            href={localePath(lang, `/works/${work.slug}`)}
-                            className="font-semibold underline decoration-2 underline-offset-2"
-                          >
-                            {work.title[lang]}
-                          </Link>
-                        </span>
-                      ))}
-                    </p>
-                  )}
-                </div>
               </li>
             );
           })}

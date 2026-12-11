@@ -184,9 +184,6 @@ export const ar: Dictionary = {
     ],
     certificationsTitle: "الشهادات والاعتمادات",
     certificationsIntro: "شهادات من معارض وبرامج تدريبية شاركت فيها، محفوظة كما وردت.",
-    atlasTitle: "أطلس الرموز",
-    atlasIntro:
-      "الأبجدية التي تتشاركها اللوحات. كل رمز هو نفسه فقط — لكنه يعود دائمًا.",
   },
   contact: {
     eyebrow: "تواصل",
