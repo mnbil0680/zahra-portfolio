@@ -129,6 +129,45 @@
 }
 
 /* ============================================================
+   Arabic / RTL
+   ============================================================ */
+
+/* Baloo Bhaijaan 2 carries Arabic display and body text. Line-heights gain
+   the +0.2 the design system asks for, and letter-spacing must be zero. */
+html[lang="ar"] {
+  --font-display: var(--font-arabic);
+  --font-body: var(--font-arabic);
+
+  --text-display-xl--line-height: 1.15;
+  --text-display-lg--line-height: 1.2;
+  --text-h2--line-height: 1.35;
+  --text-h3--line-height: 1.45;
+  --text-body-lg--line-height: 1.8;
+  --text-body--line-height: 1.85;
+  --text-small--line-height: 1.7;
+  --text-label--line-height: 1.6;
+
+  --text-display-xl--letter-spacing: 0;
+  --text-display-lg--letter-spacing: 0;
+  --text-h2--letter-spacing: 0;
+}
+
+/* Eyebrow / palette / nav labels: Arabic has no case and no tracking. */
+.label {
+  font-size: var(--text-label);
+  line-height: var(--text-label--line-height);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+html[lang="ar"] .label {
+  font-size: 0.9375rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* ============================================================
    Base
    ============================================================ */
 

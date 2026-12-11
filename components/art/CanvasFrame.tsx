@@ -1,9 +1,9 @@
 import Image from "next/image";
-import type { WorkImage } from "@/lib/types";
+import type { ResolvedImage } from "@/lib/types";
 import { cn } from "@/lib/cn";
 
 type Props = {
-  image: WorkImage;
+  image: ResolvedImage;
   sizes: string;
   preload?: boolean;
   interactive?: boolean;

@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import { ZoomIn } from "lucide-react";
-import type { WorkImage } from "@/lib/types";
+import type { ResolvedImage } from "@/lib/types";
+import type { Dictionary } from "@/content/dictionaries";
 import { Lightbox } from "@/components/gallery/Lightbox";
 
 /**
@@ -13,11 +14,15 @@ export function LightboxTrigger({
   images,
   startIndex = 0,
   label,
+  labels,
+  dir,
   children,
 }: {
-  images: WorkImage[];
+  images: ResolvedImage[];
   startIndex?: number;
   label: string;
+  labels: Dictionary["viewer"];
+  dir: "rtl" | "ltr";
   children: React.ReactNode;
 }) {
   const [open, setOpen] = useState(false);
@@ -41,7 +46,13 @@ export function LightboxTrigger({
       </button>
 
       {open && (
-        <Lightbox images={images} startIndex={startIndex} onClose={() => setOpen(false)} />
+        <Lightbox
+          images={images}
+          startIndex={startIndex}
+          labels={labels}
+          dir={dir}
+          onClose={() => setOpen(false)}
+        />
       )}
     </div>
   );

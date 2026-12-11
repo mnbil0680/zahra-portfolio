@@ -26,21 +26,30 @@ Other scripts:
 
 ## Routes
 
-`/` · `/works` · `/works/[slug]` (5 static pages) · `/about` · `/contact` · `404` · `sitemap.xml` · `robots.txt`
+Every page exists in both languages. Arabic is the default:
+
+`/ar` · `/ar/works` · `/ar/works/[slug]` (5 pages) · `/ar/about` · `/ar/contact`
+and the same set under `/en`. `sitemap.xml` and `robots.txt` live at the root.
+
+`/` and any unprefixed path redirect to the remembered language (`NEXT_LOCALE`
+cookie), falling back to `/ar`. The switcher links to the same page in the other
+language and updates that cookie.
 
 ## Structure
 
 ```
-app/            routes, layout, template, globals.css (tokens + patterns)
+app/[lang]/     root layout (lang/dir), pages, template, error, loading, not-found
+app/            globals.css, global-not-found.tsx, sitemap.ts, robots.ts
+proxy.ts        unprefixed → /ar|/en redirect
 components/
   art/          CanvasFrame, PatternTile, RayBurst, AuraHalo
   gallery/      PatchworkGrid, WorkCard, Lightbox, PaletteStrip, WorkNav, filters
-  layout/       SiteHeader, MobileMenu, Footer
+  layout/       SiteHeader, MobileMenu, LanguageSwitcher, Footer
   motion/       MotionProvider (LazyMotion), Reveal, Parallax, Magnetic
   sections/     Hero, TheWall, AboutTeaser, SymbolRow, ContactStrip, WorkDetail
   ui/           Button, NavLink, Sticker, LoadingMark
-content/        works.ts, symbols.ts, image-meta.json (generated)
-lib/            site.ts, types.ts, image.ts, glyphs.ts, cn.ts
+content/        works.ts, symbols.ts, dictionaries/{ar,en}.ts, image-meta.json (generated)
+lib/            site.ts, types.ts, i18n.ts, locale.ts, seo.ts, localize.ts, image.ts, glyphs.ts, cn.ts
 scripts/        generate-placeholders.mjs, prepare-images.mjs
 public/works/   one folder per painting: cover.png, detail-1.png, detail-2.png
 ```
@@ -64,6 +73,8 @@ painting's palette and motifs. To use the real work:
 - artist name, email, socials, location
 - real titles, years, dimensions, confirmed medium
 - one short note per work
+- **Arabic copy is a first draft** in `content/dictionaries/ar.ts`, `content/works.ts`
+  and `content/symbols.ts`; proofread it in the artist's voice.
 - **Qur'an 96:1–5 for *Iqra* is intentionally absent.** It is only rendered when
   `iqra.text` is set, and must be verified (full text, correct diacritics) first.
 
@@ -74,3 +85,4 @@ painting's palette and motifs. To use the real work:
   `app/globals.css` **and** `docs/Design-System.md` in the same change.
 - Cache Components is enabled: `new Date()` / `Math.random()` during prerender fails the build.
 - Motion uses `LazyMotion` + `domAnimation`; no layout animations.
+- Arabic runs RTL with Baloo Bhaijaan 2; `html[lang="ar"]` in `globals.css` owns the type overrides.

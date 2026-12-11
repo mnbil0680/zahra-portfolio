@@ -1,4 +1,4 @@
-import type { RoomSlug } from "@/lib/types";
+import type { RoomSlug, Localized } from "@/lib/types";
 import { works } from "@/content/works";
 
 export type SymbolKey =
@@ -21,9 +21,9 @@ export type SymbolKey =
 
 export interface SymbolDef {
   key: SymbolKey;
-  label: string;
+  label: Localized<string>;
   /** One sentence the artist can replace in her own voice. */
-  note: string;
+  note: Localized<string>;
   works: RoomSlug[];
 }
 
@@ -32,20 +32,85 @@ const appearsIn = (key: string): RoomSlug[] =>
 
 export const symbols: SymbolDef[] = (
   [
-    { key: "heart", label: "Heart", note: "Cheeks, balloons and whole fields of them." },
-    { key: "infinity", label: "Infinity", note: "A quiet sign of something without end." },
-    { key: "eye", label: "Eye", note: "Watching, and being watched." },
-    { key: "question", label: "Question mark", note: "Doubt, painted in gold on black." },
-    { key: "lightning", label: "Lightning", note: "A sudden charge through a flat field." },
-    { key: "diamond", label: "Diamond", note: "Something small and precious." },
-    { key: "sparkle", label: "Sparkle", note: "Light catching on the edge of a moment." },
-    { key: "music-note", label: "Music note", note: "The birds' song floating free." },
-    { key: "balloon", label: "Balloon", note: "Joy on a thin black string." },
-    { key: "dots", label: "Dots", note: "Rain, freckles and breath." },
-    { key: "math", label: "Math signs", note: "The world measured and counted." },
-    { key: "rainbow", label: "Rainbow", note: "A promise arching over the monsters." },
-    { key: "flame", label: "Flame", note: "Warmth that grows outward, never burns." },
-    { key: "rays", label: "Rays", note: "Light arriving all at once." },
-    { key: "beam", label: "Beam", note: "A word coming down to be read." },
+    {
+      key: "heart",
+      label: { ar: "قلب", en: "Heart" },
+      note: { ar: "وجنات وبالونات وحقول كاملة منها.", en: "Cheeks, balloons and whole fields of them." },
+    },
+    {
+      key: "infinity",
+      label: { ar: "اللانهاية", en: "Infinity" },
+      note: { ar: "إشارة هادئة إلى شيء بلا نهاية.", en: "A quiet sign of something without end." },
+    },
+    {
+      key: "eye",
+      label: { ar: "عين", en: "Eye" },
+      note: { ar: "المراقبة، وأن تكون مراقَبًا.", en: "Watching, and being watched." },
+    },
+    {
+      key: "question",
+      label: { ar: "علامة استفهام", en: "Question mark" },
+      note: { ar: "الشك، مرسومًا بالذهب على الأسود.", en: "Doubt, painted in gold on black." },
+    },
+    {
+      key: "lightning",
+      label: { ar: "صاعقة", en: "Lightning" },
+      note: { ar: "شحنة مفاجئة تعبر حقلًا مسطحًا.", en: "A sudden charge through a flat field." },
+    },
+    {
+      key: "diamond",
+      label: { ar: "معيّن", en: "Diamond" },
+      note: { ar: "شيء صغير وثمين.", en: "Something small and precious." },
+    },
+    {
+      key: "sparkle",
+      label: { ar: "بريق", en: "Sparkle" },
+      note: { ar: "الضوء يلتقط على حافة لحظة.", en: "Light catching on the edge of a moment." },
+    },
+    {
+      key: "music-note",
+      label: { ar: "نوتة موسيقية", en: "Music note" },
+      note: { ar: "أغنية الطيور تطفو حرًة.", en: "The birds' song floating free." },
+    },
+    {
+      key: "balloon",
+      label: { ar: "بالون", en: "Balloon" },
+      note: { ar: "فرح على خيط أسود رفيع.", en: "Joy on a thin black string." },
+    },
+    {
+      key: "dots",
+      label: { ar: "نقاط", en: "Dots" },
+      note: { ar: "مطر، ونمش، ونفَس.", en: "Rain, freckles and breath." },
+    },
+    {
+      key: "math",
+      label: { ar: "إشارات رياضية", en: "Math signs" },
+      note: { ar: "العالم مقيسًا ومعدودًا.", en: "The world measured and counted." },
+    },
+    {
+      key: "rainbow",
+      label: { ar: "قوس قزح", en: "Rainbow" },
+      note: { ar: "وعد يقوس فوق الوحوش.", en: "A promise arching over the monsters." },
+    },
+    {
+      key: "flame",
+      label: { ar: "لهب", en: "Flame" },
+      note: { ar: "دفء ينمو للخارج، ولا يحرق أبدًا.", en: "Warmth that grows outward, never burns." },
+    },
+    {
+      key: "rays",
+      label: { ar: "أشعة", en: "Rays" },
+      note: { ar: "الضوء يصل كله دفعة واحدة.", en: "Light arriving all at once." },
+    },
+    {
+      key: "beam",
+      label: { ar: "شعاع", en: "Beam" },
+      note: { ar: "كلمة تنزل لتُقرأ.", en: "A word coming down to be read." },
+    },
   ] as const
-).map((s) => ({ ...s, works: appearsIn(s.key) }));
+).map((s) => ({
+  ...s,
+  label: { ...s.label },
+  note: { ...s.note },
+  works: appearsIn(s.key),
+}));

@@ -2,54 +2,71 @@ import Link from "next/link";
 import Image from "next/image";
 import { neighbours } from "@/content/works";
 import { ArrowNav } from "@/components/gallery/ArrowNav";
+import { getDictionary } from "@/content/dictionaries";
+import { currentLocale } from "@/lib/locale";
+import { dirOf, localePath } from "@/lib/i18n";
+import { localizeWork } from "@/lib/localize";
 
 /** Previous / next painting plus keyboard ← / →. */
-export function WorkNav({ currentSlug }: { currentSlug: string }) {
+export async function WorkNav({ currentSlug }: { currentSlug: string }) {
+  const lang = await currentLocale();
+  const dict = getDictionary(lang);
   const { prev, next } = neighbours(currentSlug);
+  const prevWork = localizeWork(prev, lang);
+  const nextWork = localizeWork(next, lang);
 
   return (
-    <nav aria-label="Other works" className="border-t-[length:var(--stroke)] border-ink">
-      <ArrowNav prev={`/works/${prev.slug}`} next={`/works/${next.slug}`} />
+    <nav
+      aria-label={dict.work.otherWorks}
+      className="border-t-[length:var(--stroke)] border-ink"
+    >
+      <ArrowNav
+        prev={localePath(lang, `/works/${prev.slug}`)}
+        next={localePath(lang, `/works/${next.slug}`)}
+        dir={dirOf(lang)}
+      />
       <div className="page-shell grid gap-px py-10 sm:grid-cols-2 lg:py-14">
         <Link
-          href={`/works/${prev.slug}`}
+          href={localePath(lang, `/works/${prev.slug}`)}
           className="group flex items-center gap-4 p-2 transition-colors duration-[var(--dur-fast)] hover:bg-wall-deep"
         >
           <Image
-            src={prev.image.src}
+            src={prevWork.image.src}
             alt=""
-            width={prev.image.width}
-            height={prev.image.height}
+            width={prevWork.image.width}
+            height={prevWork.image.height}
             sizes="96px"
             className="h-16 w-16 shrink-0 border-[length:var(--stroke)] border-ink object-cover"
           />
           <span>
-            <span className="block text-label uppercase tracking-[0.08em] text-[var(--fg-muted)]">
-              ← Previous
+            <span className="block label text-[var(--fg-muted)]">
+              <span aria-hidden className="inline-block rtl:-scale-x-100">←</span>{" "}
+              {dict.work.previous}
             </span>
-            <span className="font-display text-h3 font-semibold">{prev.title}</span>
+            <span className="font-display text-h3 font-semibold">{prevWork.title}</span>
           </span>
         </Link>
 
         <Link
-          href={`/works/${next.slug}`}
-          className="group flex items-center justify-start gap-4 p-2 transition-colors duration-[var(--dur-fast)] hover:bg-wall-deep sm:justify-end sm:text-end"
+          href={localePath(lang, `/works/${next.slug}`)}
+          className="group flex items-center justify-start gap-4 p-2 transition-colors duration-[var(--dur-fast)] hover:bg-wall-deep sm:justify-end sm:text-end rtl:sm:text-start"
         >
           <span className="sm:order-2">
             <Image
-              src={next.image.src}
+              src={nextWork.image.src}
               alt=""
-              width={next.image.width}
-              height={next.image.height}
+              width={nextWork.image.width}
+              height={nextWork.image.height}
               sizes="96px"
               className="h-16 w-16 shrink-0 border-[length:var(--stroke)] border-ink object-cover"
             />
           </span>
           <span>
-            <span className="block text-label uppercase tracking-[0.08em] text-[var(--fg-muted)]">
-              Next →
+            <span className="block label text-[var(--fg-muted)]">
+              {dict.work.next}{" "}
+              <span aria-hidden className="inline-block rtl:-scale-x-100">→</span>
             </span>
-            <span className="font-display text-h3 font-semibold">{next.title}</span>
+            <span className="font-display text-h3 font-semibold">{nextWork.title}</span>
           </span>
         </Link>
       </div>

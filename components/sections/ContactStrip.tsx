@@ -1,8 +1,13 @@
 import { Button } from "@/components/ui/Button";
+import { getDictionary } from "@/content/dictionaries";
+import { currentLocale } from "@/lib/locale";
 import { site } from "@/lib/site";
 
 /** 7.1 D — full-width crimson band. */
-export function ContactStrip() {
+export async function ContactStrip() {
+  const lang = await currentLocale();
+  const dict = getDictionary(lang);
+
   return (
     <section aria-labelledby="contact-strip-title" className="bg-crimson py-20 text-cream lg:py-24">
       <div className="page-shell grid items-center gap-10 lg:grid-cols-12">
@@ -20,11 +25,9 @@ export function ContactStrip() {
 
         <div className="lg:col-span-6">
           <h2 id="contact-strip-title" className="font-display text-h2 font-semibold">
-            Say hello
+            {dict.contactStrip.title}
           </h2>
-          <p className="mt-3 max-w-[46ch] text-body-lg">
-            Questions about a painting, a commission, or a visit? Email is best.
-          </p>
+          <p className="mt-3 max-w-[46ch] text-body-lg">{dict.contactStrip.body}</p>
         </div>
 
         <div className="lg:col-span-3 lg:justify-self-end">

@@ -8,13 +8,15 @@ export function FilterChips({
   options,
   active,
   onChange,
+  groupLabel,
 }: {
   options: Option[];
   active: string;
   onChange: (key: string) => void;
+  groupLabel: string;
 }) {
   return (
-    <div role="group" aria-label="Filter works by theme" className="flex flex-wrap gap-3">
+    <div role="group" aria-label={groupLabel} className="flex flex-wrap gap-3">
       {options.map((option) => {
         const pressed = option.key === active;
         return (
@@ -29,7 +31,16 @@ export function FilterChips({
             )}
           >
             {pressed && (
-              <svg aria-hidden viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+              <svg
+                aria-hidden
+                viewBox="0 0 24 24"
+                className="h-4 w-4"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="3"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
                 <path d="M20 6 9 17l-5-5" />
               </svg>
             )}

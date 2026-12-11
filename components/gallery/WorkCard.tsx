@@ -1,19 +1,30 @@
 import Link from "next/link";
 import Image from "next/image";
-import type { Work } from "@/lib/types";
+import type { LocalizedWork } from "@/lib/types";
+import { localePath, type Locale } from "@/lib/i18n";
 import { cn } from "@/lib/cn";
 
 /**
  * One painting on the wall. Spans live at the call site so the card can be
  * wrapped in a Reveal without duplicating grid classes.
  */
-export function WorkCard({ work, sizes, className }: { work: Work; sizes: string; className?: string }) {
+export function WorkCard({
+  work,
+  sizes,
+  lang,
+  className,
+}: {
+  work: LocalizedWork;
+  sizes: string;
+  lang: Locale;
+  className?: string;
+}) {
   const { image } = work;
 
   return (
     <article className={cn("group relative h-full", className)} data-room={work.slug}>
       <Link
-        href={`/works/${work.slug}`}
+        href={localePath(lang, `/works/${work.slug}`)}
         aria-label={`${work.title} — ${work.medium}`}
         className="flex h-full flex-col border-[length:var(--stroke)] border-ink bg-[var(--room-bg)] p-4 transition-[transform,border-color] duration-[var(--dur-base)] ease-out group-hover:border-crimson active:scale-[0.98] md:p-6"
       >

@@ -2,9 +2,20 @@
 
 import { useState } from "react";
 import { cn } from "@/lib/cn";
+import { format } from "@/lib/i18n";
+import type { Dictionary } from "@/content/dictionaries";
 
 /** Five sampled swatches; click or press Enter to copy the hex. */
-export function PaletteStrip({ colors }: { colors: string[] }) {
+export function PaletteStrip({
+  colors,
+  labels,
+}: {
+  colors: string[];
+  labels: Pick<
+    Dictionary["work"],
+    "palette" | "copyColour" | "copied" | "copiedAnnouncement"
+  >;
+}) {
   const [copied, setCopied] = useState<string | null>(null);
 
   async function copy(hex: string) {
@@ -19,8 +30,8 @@ export function PaletteStrip({ colors }: { colors: string[] }) {
 
   return (
     <div className="mt-8">
-      <h2 className="text-label font-semibold uppercase tracking-[0.08em] text-[var(--fg-muted)]">
-        Palette
+      <h2 className="label text-[var(--fg-muted)]">
+        {labels.palette}
       </h2>
       <ul className="mt-3 flex flex-wrap gap-3">
         {colors.map((hex) => (
@@ -29,7 +40,7 @@ export function PaletteStrip({ colors }: { colors: string[] }) {
               type="button"
               onClick={() => copy(hex)}
               className="group flex flex-col items-center gap-1"
-              aria-label={`Copy colour ${hex}`}
+              aria-label={format(labels.copyColour, { hex })}
             >
               <span
                 className={cn(
@@ -38,14 +49,14 @@ export function PaletteStrip({ colors }: { colors: string[] }) {
                 style={{ backgroundColor: hex }}
               />
               <span className="font-mono text-[0.6875rem] uppercase text-[var(--fg-muted)]">
-                {copied === hex ? "Copied" : hex.replace("#", "")}
+                {copied === hex ? labels.copied : hex.replace("#", "")}
               </span>
             </button>
           </li>
         ))}
       </ul>
       <p aria-live="polite" className="sr-only">
-        {copied ? `${copied} copied` : ""}
+        {copied ? format(labels.copiedAnnouncement, { hex: copied }) : ""}
       </p>
     </div>
   );
