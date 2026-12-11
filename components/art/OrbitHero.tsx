@@ -17,19 +17,20 @@ type PlanetLayout = {
   tilt: string;
 };
 
-/** Outer ring holds two larger paintings, inner ring two smaller ones. */
+/** Outer ring holds three larger paintings, inner ring two smaller ones. */
 const layout: PlanetLayout[] = [
-  { slug: "iqra", angle: 22, inset: 6, width: "w-[22%]", duration: 64, tilt: "-rotate-3" },
+  { slug: "iqra", angle: 18, inset: 6, width: "w-[22%]", duration: 64, tilt: "-rotate-3" },
   {
     slug: "held-by-monsters",
-    angle: 112,
+    angle: 78,
     inset: 16,
-    width: "w-[22%]",
+    width: "w-[21%]",
     duration: 44,
     tilt: "rotate-2",
   },
-  { slug: "two-halves", angle: 202, inset: 6, width: "w-[22%]", duration: 76, tilt: "rotate-3" },
-  { slug: "aura", angle: 292, inset: 16, width: "w-[22%]", duration: 52, tilt: "-rotate-2" },
+  { slug: "two-halves", angle: 138, inset: 6, width: "w-[22%]", duration: 76, tilt: "rotate-3" },
+  { slug: "rays", angle: 198, inset: 16, width: "w-[21%]", duration: 70, tilt: "-rotate-2" },
+  { slug: "aura", angle: 258, inset: 6, width: "w-[22%]", duration: 52, tilt: "rotate-2" },
 ];
 
 type Props = {

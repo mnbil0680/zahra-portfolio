@@ -141,6 +141,47 @@ export const works: Work[] = [
     symbols: ["heart", "question", "lightning", "diamond", "eyes", "math", "dots"],
   },
   {
+    slug: "rays",
+    title: { ar: "أشعة", en: "Rays" },
+    medium: { ar: "أكريليك على قماش", en: "Acrylic on canvas" },
+    summary: {
+      ar: "فتاة مبتسمة تحت مروحة من الأشعة الباستيلية، تراقبها وجوه كبيرة.",
+      en: "A smiling girl under a fan of pastel rays, watched by oversized faces.",
+    },
+    story: {
+      ar: [
+        "تفتح مروحة من الأشعة المسطحة من المركز السفلي — برتقالي، وزبدي، ونعناعي، وسماوي، وموفي، متقابلة. نقاط بيضاء وقلوب حمراء صغيرة وبريق ذهبي رباعي ينساب في الضوء.",
+        "وجوه كبيرة تميل من الحواف العلوية والجانبية، مقطوعة بحافة القماش. فوق الفتاة، شخصية زرقاء صغيرة تحمل علامة اللانهاية على صدرها. ينقسم النصف السفلي إلى لوحتين: خطوط ذهبية رفيعة على عنابي في اليسار، وعيون محاطة بالأزرق على أحمر في اليمين. تغمض عينيها وتبتسم رغم كل ذلك.",
+      ],
+      en: [
+        "A fan of flat colour rays opens from the lower centre — orange, butter, mint, sky and mauve, mirrored. White dots, small red hearts and four-point sparkles drift through the light.",
+        "Oversized faces lean in from the top and side edges, cropped by the canvas. Above the girl, a small blue figure carries an infinity sign on its chest. The lower half splits into two panels: thin gold lines on maroon at the left, blue-ringed eyes on red at the right. She closes her eyes and smiles through all of it.",
+      ],
+    },
+    tags: ["portrait", "pattern", "emotion"],
+    image: imageSource("/works/rays/cover.jpeg", {
+      ar: "لوحة طويلة لفتاة مبتسمة بشعر ذهبي مجعّد وثوب كحلي، وفوق رأسها شخصية زرقاء صغيرة تحمل علامة اللانهاية. أشعة باستيلية تنفجر إلى الأعلى حول وجوه كبيرة تنظر من الحواف.",
+      en: "Tall painting of a smiling girl with curly golden hair and a navy dress, with a small blue figure marked with an infinity sign above her head. Pastel rays burst upward past oversized faces looking in from the edges.",
+    }),
+    details: [
+      imageSource("/works/rays/detail-1.jpeg", {
+        ar: "منظر قريب لوجه الفتاة المبتسم المغمض العينين بوجنات على شكل قلب، والشخصية الزرقاء الصغيرة التي تحمل علامة اللانهاية فوق رأسها.",
+        en: "Close-up of the girl's closed smiling face with heart-shaped cheeks and the small blue figure carrying an infinity sign above her.",
+      }),
+      imageSource("/works/rays/detail-2.jpeg", {
+        ar: "منظر قريب للوحة العيون المحاطة بالأزرق على الأحمر، وإلى جانبها شعر الفتاة الذهبي.",
+        en: "Close-up of the red panel of blue-ringed eyes beside the girl's golden hair.",
+      }),
+    ],
+    palette: ["#C77DB5", "#F28C28", "#EBDD8F", "#4AA3D8", "#1B2F7A"],
+    grid: {
+      base: "col-span-4",
+      md: "md:col-span-4",
+      lg: "lg:col-span-4",
+    },
+    symbols: ["heart", "infinity", "sparkle", "eye", "rays"],
+  },
+  {
     slug: "aura",
     title: { ar: "هالة", en: "Aura" },
     medium: { ar: "أكريليك على قماش", en: "Acrylic on canvas" },

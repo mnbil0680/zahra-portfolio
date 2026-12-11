@@ -8,7 +8,7 @@ import { currentLocale } from "@/lib/locale";
 import { localePath } from "@/lib/i18n";
 import { localizeWork } from "@/lib/localize";
 
-/** Story chapter two — four real paintings, shown whole. */
+/** Story chapter two — five real paintings, shown whole. */
 export async function TheWall() {
   const lang = await currentLocale();
   const dict = getDictionary(lang);
@@ -17,6 +17,7 @@ export async function TheWall() {
     getWork("iqra")!,
     getWork("held-by-monsters")!,
     getWork("two-halves")!,
+    getWork("rays")!,
     getWork("aura")!,
   ].map((work) => localizeWork(work, lang));
 

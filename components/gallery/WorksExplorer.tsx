@@ -35,14 +35,14 @@ export function WorksExplorer({
       />
 
       <div className="mt-10" aria-live="polite">
-        {/* Masonry columns keep each painting at its own height, with no empty grid cells. */}
-        <div className="columns-1 gap-6 sm:columns-2 lg:columns-3">
+        {/* Two masonry columns keep every painting at its own height without empty cells. */}
+        <div className="columns-1 gap-6 sm:columns-2">
           {shown.map((work) => (
             <div key={work.slug} className="mb-6 break-inside-avoid">
               <WorkCard
                 work={localizeWork(work, lang)}
                 lang={lang}
-                sizes="(min-width:1024px) 32vw, (min-width:640px) 48vw, 100vw"
+                sizes="(min-width:640px) 48vw, 100vw"
               />
             </div>
           ))}
